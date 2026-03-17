@@ -1,0 +1,1439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Buy vs Rent — West New York, NJ (Hudson County)</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0a0f;--surface:#111118;--s2:#16161f;--border:#1e1e2e;--b2:#2a2a3e;
+  --buy:#4ade80;--rent:#fb923c;--text:#e2e8f0;--dim:#64748b;
+  --accent:#818cf8;--danger:#f87171;--gold:#fbbf24;--off:#374151;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'DM Mono',monospace;font-size:13px;line-height:1.6;min-height:100vh;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(129,140,248,.03)1px,transparent 1px),linear-gradient(90deg,rgba(129,140,248,.03)1px,transparent 1px);background-size:40px 40px;pointer-events:none;z-index:0}
+.wrap{position:relative;z-index:1;max-width:1480px;margin:0 auto;padding:0 24px 80px}
+header{padding:44px 0 28px;border-bottom:1px solid var(--border);margin-bottom:36px}
+.htag{font-family:'Syne',sans-serif;font-size:10px;font-weight:700;letter-spacing:.25em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+header h1{font-family:'DM Serif Display',serif;font-size:clamp(1.8rem,4vw,3.2rem);line-height:1.1;color:#fff;font-weight:400}
+header h1 em{font-style:italic;color:var(--accent)}
+header p{color:var(--dim);margin-top:8px;max-width:700px;font-size:11px;line-height:1.7}
+.alert-box{background:rgba(251,146,60,.07);border:1px solid rgba(251,146,60,.25);border-radius:2px;padding:12px 16px;margin-top:14px;font-size:11px;color:#fbbf24;line-height:1.7}
+.alert-box strong{color:var(--rent)}
+.mgrid{display:grid;grid-template-columns:430px 1fr;gap:24px;align-items:start}
+@media(max-width:1060px){.mgrid{grid-template-columns:1fr}}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:2px;overflow:hidden}
+.ph{padding:13px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px}
+.ph .dot{width:8px;height:8px;border-radius:50%}
+.dot-b{background:var(--buy)}.dot-r{background:var(--rent)}.dot-n{background:var(--accent)}
+.ph span{font-family:'Syne',sans-serif;font-size:10px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--dim)}
+.sec{border-bottom:1px solid var(--border)}
+.stog{width:100%;background:none;border:none;padding:11px 20px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;color:var(--text);font-family:'Syne',sans-serif;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;text-align:left;transition:background .15s}
+.stog:hover{background:var(--s2)}
+.stog .arr{color:var(--dim);transition:transform .2s;font-size:10px}
+.stog.open .arr{transform:rotate(90deg)}
+.sbody{display:none;padding:4px 20px 14px}
+.sbody.open{display:block}
+/* FIELD: label | input | toggle */
+.field{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:6px;margin:7px 0}
+.field label{color:var(--dim);font-size:11px;line-height:1.3;cursor:default}
+.field label .hint{display:block;font-size:9px;color:#2a2a42;margin-top:1px}
+.field input[type="number"],.field select{background:var(--s2);border:1px solid var(--b2);border-radius:2px;color:var(--text);font-family:'DM Mono',monospace;font-size:12px;padding:5px 8px;width:108px;text-align:right;outline:none;transition:border-color .15s,opacity .2s}
+.field input[type="number"]:focus,.field select:focus{border-color:var(--accent)}
+.field.off label{color:var(--off);text-decoration:line-through}
+.field.off input,.field.off select{opacity:.25;pointer-events:none}
+/* toggle switch */
+.tog{position:relative;display:inline-flex;align-items:center;cursor:pointer;flex-shrink:0}
+.tog input{opacity:0;width:0;height:0;position:absolute}
+.tog-t{width:30px;height:16px;background:var(--off);border-radius:8px;transition:background .2s;position:relative;pointer-events:none}
+.tog input:checked+.tog-t{background:var(--accent)}
+.tog-t::after{content:'';position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:#fff;transition:transform .2s}
+.tog input:checked+.tog-t::after{transform:translateX(14px)}
+.sublabel{font-size:9px;color:var(--accent);font-family:'Syne',sans-serif;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin:13px 0 4px;padding-top:9px;border-top:1px solid var(--border)}
+.abate-box{background:rgba(129,140,248,.06);border:1px solid rgba(129,140,248,.18);border-radius:2px;padding:8px 10px;margin:8px 0 4px;font-size:9px;color:var(--accent);line-height:1.6}
+.abate-box strong{color:var(--text)}
+.snote{font-size:9px;color:#2e2e4a;font-style:italic;margin-bottom:5px;line-height:1.5}
+/* RESULTS */
+.rcol{display:flex;flex-direction:column;gap:20px}
+.verdict{padding:24px 28px;border:1px solid var(--border);background:var(--surface);border-radius:2px;position:relative;overflow:hidden}
+.verdict::before{content:'';position:absolute;inset:0;opacity:.04;pointer-events:none}
+.verdict.bw::before{background:var(--buy)}.verdict.rw::before{background:var(--rent)}
+.vlabel{font-family:'Syne',sans-serif;font-size:9px;font-weight:700;letter-spacing:.25em;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
+.vtitle{font-family:'DM Serif Display',serif;font-size:1.8rem;line-height:1.1;margin-bottom:4px}
+.verdict.bw .vtitle{color:var(--buy)}.verdict.rw .vtitle{color:var(--rent)}
+.vnum{font-family:'DM Serif Display',serif;font-size:3rem;margin:8px 0 4px;letter-spacing:-.02em}
+.verdict.bw .vnum{color:var(--buy)}.verdict.rw .vnum{color:var(--rent)}
+.vdesc{font-size:11px;color:var(--dim);line-height:1.6}
+.mgrd{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:1px;background:var(--border);border:1px solid var(--border)}
+.met{background:var(--surface);padding:14px 16px;transition:background .15s}
+.met:hover{background:var(--s2)}
+.mlbl{font-size:9px;font-family:'Syne',sans-serif;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-bottom:4px}
+.mval{font-family:'DM Serif Display',serif;font-size:1.3rem;color:#fff;line-height:1}
+.mval.b{color:var(--buy)}.mval.r{color:var(--rent)}.mval.a{color:var(--accent)}.mval.g{color:var(--gold)}
+.msub{font-size:9px;color:var(--dim);margin-top:3px}
+.ctitle{font-family:'Syne',sans-serif;font-size:10px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--dim);margin-bottom:16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.li{display:flex;align-items:center;gap:5px;font-size:10px}
+.ld{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+canvas{width:100%!important;max-height:260px}
+.twrap{background:var(--surface);border:1px solid var(--border);border-radius:2px;overflow:hidden}
+.th2{padding:12px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.th2 span{font-family:'Syne',sans-serif;font-size:10px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--dim)}
+.tsc{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+thead tr{border-bottom:1px solid var(--border)}
+th{padding:7px 10px;text-align:right;font-size:9px;font-family:'Syne',sans-serif;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--dim);white-space:nowrap;background:var(--s2)}
+th:first-child{text-align:left}
+th.bc{color:var(--buy)}th.rc{color:var(--rent)}
+tbody tr{border-bottom:1px solid var(--border);transition:background .1s}
+tbody tr:hover{background:var(--s2)}
+tbody tr.hl{background:rgba(129,140,248,.06);border-left:3px solid var(--accent)}
+td{padding:6px 10px;text-align:right;font-size:11px;white-space:nowrap}
+td:first-child{text-align:left;color:var(--dim)}
+td.pos{color:var(--buy)}td.neg{color:var(--danger)}td.win{font-weight:600}
+.aside{background:var(--surface);border:1px solid var(--border);padding:16px 20px;border-radius:2px;font-size:11px;color:var(--dim);line-height:1.8}
+.aside strong{color:var(--accent);font-weight:500}
+.tabs{display:flex;border-bottom:1px solid var(--border);flex-wrap:wrap}
+.tb{padding:9px 14px;background:none;border:none;border-bottom:2px solid transparent;color:var(--dim);font-family:'Syne',sans-serif;font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:all .15s;margin-bottom:-1px}
+.tb:hover{color:var(--text)}.tb.on{color:var(--accent);border-bottom-color:var(--accent)}
+.tp{display:none;padding:16px 16px 10px}.tp.on{display:block}
+.cbtn{width:100%;padding:13px;background:var(--accent);border:none;color:#fff;font-family:'Syne',sans-serif;font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;cursor:pointer;transition:opacity .15s;margin-top:8px}
+.cbtn:hover{opacity:.85}
+::-webkit-scrollbar{width:4px;height:4px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--b2);border-radius:2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="htag">West New York, NJ · Hudson County · Condo Financial Model v5 — Tax Abatement Added</div>
+  <h1>Buy <em>vs.</em> Rent<br>Decision Engine</h1>
+  <p>Built specifically for West New York, NJ (Hudson County — north of Weehawken). Uses actual 2024 WNY tax rates from NJ Division of Taxation. All NJ law verified as of March 2026. Toggle any variable on/off. Auto-recalculates on every change.</p>
+  <div class="alert-box">
+    <strong>NJ Law Updated July 10, 2025:</strong> The old "Mansion Tax" on buyers has been eliminated for contracts signed on/after July 10, 2025. It is now called the "Graduated Percent Fee" and is paid exclusively by the <em>seller</em>. This model reflects current law: <strong>$0 mansion tax for buyers</strong>. The seller's Graduated Percent Fee (1% on sales $1M–$2M; 2% on $2M–$2.5M; etc.) is included in selling costs. |
+    <strong>WNY Property Tax:</strong> West New York has a General Tax Rate of ~8.26% applied to assessed values that are only ~20–22% of market value — yielding an effective rate of ~1.70–1.80% of market value. The model uses these actual figures.
+  </div>
+</header>
+
+<div class="mgrid">
+<!-- ═══════════ SIDEBAR ═══════════ -->
+<div>
+<div class="panel">
+<div class="ph"><div class="dot dot-n"></div><span>Inputs — Toggle any variable on/off</span></div>
+
+<!-- PROPERTY & MORTGAGE -->
+<div class="sec">
+  <button class="stog open" onclick="tog(this)">Property &amp; Mortgage <span class="arr">▶</span></button>
+  <div class="sbody open">
+    <div class="field"><label>Purchase Price ($)<span class="hint">Condo purchase price</span></label><input type="number" id="purchasePrice" value="650000" step="5000" onchange="calculate()"></div>
+    <div class="field"><label>Down Payment (%)<span class="hint">≥20% avoids PMI</span></label><input type="number" id="downPct" value="20" min="3" max="100" step="0.5" onchange="calculate()"></div>
+    <div class="field"><label>Mortgage Rate (%)<span class="hint">30-yr fixed</span></label><input type="number" id="mortgageRate" value="7.1" step="0.05" onchange="calculate()"></div>
+    <div class="field"><label>PMI Rate (%/yr)<span class="hint">Auto on if down&lt;20%; drops at 80% LTV</span></label><input type="number" id="pmiRate" value="0.8" step="0.05" onchange="calculate()"><label class="tog"><input type="checkbox" id="t-pmiRate" checked onchange="doToggle('pmiRate')"><span class="tog-t"></span></label></div>
+    <div class="field"><label>HOA ($/mo)<span class="hint">WNY avg $900–$1,400/mo</span></label><input type="number" id="hoa" value="1000" step="25" onchange="calculate()"><label class="tog"><input type="checkbox" id="t-hoa" checked onchange="doToggle('hoa')"><span class="tog-t"></span></label></div>
+    <div class="field"><label>HOA Annual Increase (%)<span class="hint">WNY avg 3–5%/yr</span></label><input type="number" id="hoaIncrease" value="3.5" step="0.5" onchange="calculate()"><label class="tog"><input type="checkbox" id="t-hoaIncrease" checked onchange="doToggle('hoaIncrease')"><span class="tog-t"></span></label></div>
+    <div class="field"><label>WNY General Tax Rate (per $100 assessed)<span class="hint">2024 actual: 8.259 — do not confuse with effective rate</span></label><input type="number" id="genTaxRate" value="8.259" step="0.05" onchange="calculate()"></div>
+    <div class="field"><label>WNY Assessment Ratio (%)<span class="hint">2025 Ch.123: ~20.56% — assessed÷market value</span></label><input type="number" id="assessRatio" value="20.56" step="0.5" onchange="calculate()"></div>
+    <div class="field"><label>HO-6 Condo Insurance ($/yr)<span class="hint">Interior walls, contents</span></label><input type="number" id="insurance" value="1200" step="100" onchange="calculate()"><label class="tog"><input type="checkbox" id="t-insurance" checked onchange="doToggle('insurance')"><span class="tog-t"></span></label></div>
+    <div class="field"><label>Flood Insurance ($/yr)<span class="hint">Hudson County / FEMA risk</span></label><input type="number" id="floodIns" value="800" step="100" onchange="calculate()"><label class="tog"><input type="checkbox" id="t-floodIns" checked onchange="doToggle('floodIns')"><span class="tog-t"></span></label></div>
+    <div class="field"><label>Monthly Maintenance ($)<span class="hint">In-unit repairs; ~$150–$300/mo typical</span></label><input type="number" id="maintenance" value="200" step="25" onchange="calculate()"><label class="tog"><input type="checkbox" id="t-maintenance" checked onchange="doToggle('maintenance')"><span class="tog-t"></span></label></div>
+    <div class="field"><label>Maintenance Inflation (%/yr)</label><input type="number" id="maintInfl" value="3" step="0.5" onchange="calculate()"><label class="tog"><input type="checkbox" id="t-maintInfl" checked onchange="doToggle('maintInfl')"><span class="tog-t"></span></label></div>
+    <div class="field"><label>Special Assessment ($/yr avg)<span class="hint">Condo board levies; WNY high-rises often $1–$3K/yr avg</span></label><input type="number" id="specialAssess" value="1500" step="250" onchange="calculate()"><label class="tog"><input type="checkbox" id="t-specialAssess" checked onchange="doToggle('specialAssess')"><span class="tog-t"></span></label></div>
+    <div class="field"><label>Annual Cost Inflation (%)</label><input type="number" id="inflation" value="3" step="0.25" onchange="calculate()"><label class="tog"><input type="checkbox" id="t-inflation" checked onchange="doToggle('inflation')"><span class="tog-t"></span></label></div>
+  </div>
+</div>
+
+<!-- TAX ABATEMENT -->
+<div class="sec">
+  <button class="stog open" onclick="tog(this)">Tax Abatement <span class="arr">▶</span></button>
+  <div class="sbody open">
+    <div class="abate-box">
+      <strong>How abatements work:</strong> Your taxes go up <em>every year</em> — that never stops. The abatement is a <em>discount</em> off the full market rate. That discount shrinks in steps (e.g. every 5 years a bigger chunk of full tax kicks in). When the abatement expires the discount hits zero and you pay full market taxes. No cliff math, no ramp — just the discount going away on schedule.
+    </div>
+
+    <div class="field"><label>Abatement Active?<span class="hint">Toggle OFF = no discount, full WNY taxes from day one</span></label>
+      <select id="abateActive" onchange="updateAbatePreview();calculate()">
+        <option value="yes">Yes — building has an abatement</option>
+        <option value="no">No — full market taxes from day one</option>
+      </select>
+      <label class="tog"><input type="checkbox" id="t-abateActive" checked onchange="doToggle('abateActive')"><span class="tog-t"></span></label>
+    </div>
+
+    <div id="abate-all-fields">
+
+      <div class="sublabel">Abatement Timeline</div>
+      <div class="field"><label>Abatement Start Year<span class="hint">Year the agreement began (e.g. 2018)</span></label>
+        <input type="number" id="abateStartYear" value="2018" min="2000" max="2035" step="1" onchange="updateAbatePreview();calculate()">
+        <label class="tog"><input type="checkbox" id="t-abateStartYear" checked onchange="doToggle('abateStartYear')"><span class="tog-t"></span></label>
+      </div>
+      <div class="field"><label>Total Abatement Length (years)<span class="hint">Full term — e.g. 20 years. Expires = start year + this number.</span></label>
+        <input type="number" id="abateTotalYrs" value="20" min="1" max="40" step="1" onchange="updateAbatePreview();calculate()">
+        <label class="tog"><input type="checkbox" id="t-abateTotalYrs" checked onchange="doToggle('abateTotalYrs')"><span class="tog-t"></span></label>
+      </div>
+      <div class="field"><label>Your Purchase Year<span class="hint">The year you are buying (e.g. 2025)</span></label>
+        <input type="number" id="abatePurchaseYear" value="2025" min="2020" max="2035" step="1" onchange="updateAbatePreview();calculate()">
+        <label class="tog"><input type="checkbox" id="t-abatePurchaseYear" checked onchange="doToggle('abatePurchaseYear')"><span class="tog-t"></span></label>
+      </div>
+      <div id="abate-timeline-info" class="abate-box" style="margin-top:8px;color:var(--text)">
+        Years elapsed: — · Years remaining when you buy: — · Expires: —
+      </div>
+
+      <div class="sublabel">Your Tax Bill Right Now</div>
+      <div class="abate-box" style="color:var(--dim)">What are you actually paying in Year 1? Get this from the listing or building management. Taxes grow from this number every year during the abatement per the rate below.</div>
+      <div class="field"><label>Year-1 Tax Bill ($)<span class="hint">Your actual first-year property tax payment</span></label>
+        <input type="number" id="abateCurrentTax" value="3500" step="100" onchange="updateAbatePreview();calculate()">
+        <label class="tog"><input type="checkbox" id="t-abateCurrentTax" checked onchange="doToggle('abateCurrentTax')"><span class="tog-t"></span></label>
+      </div>
+      <div class="field"><label>Annual Tax Increase During Abatement (%)<span class="hint">Your bill grows this % each year throughout the abatement. Typical: 3–8%. Check your agreement.</span></label>
+        <input type="number" id="abateAnnualIncrease" value="5" step="0.5" onchange="updateAbatePreview();calculate()">
+        <label class="tog"><input type="checkbox" id="t-abateAnnualIncrease" checked onchange="doToggle('abateAnnualIncrease')"><span class="tog-t"></span></label>
+      </div>
+
+      <div class="sublabel">The Discount — How It Shrinks Every N Years</div>
+      <div class="abate-box" style="color:var(--dim)">
+        Think of the abatement as a discount off full market tax. Every N years the discount gets smaller — more of the full market rate kicks in. Enter the phase length and what % of the <strong style="color:var(--text)">full market tax</strong> you pay in each phase. After the abatement expires you automatically pay 100%.<br><br>
+        <strong style="color:var(--text)">Example — 20yr abatement, 5yr phases:</strong><br>
+        Yrs 1–5: pay <strong>20%</strong> of full tax &nbsp;→&nbsp; Yrs 6–10: pay <strong>40%</strong> &nbsp;→&nbsp; Yrs 11–15: pay <strong>60%</strong> &nbsp;→&nbsp; Yrs 16–20: pay <strong>80%</strong> &nbsp;→&nbsp; After 2038: pay <strong>100%</strong> (full tax, no discount)
+      </div>
+      <div class="field"><label>Phase Length (years each)<span class="hint">How many years before the discount shrinks to the next level. E.g. 5 = discount changes every 5 years.</span></label>
+        <input type="number" id="abatePhaseLen" value="5" min="1" max="20" step="1" onchange="updateAbatePreview();calculate()">
+        <label class="tog"><input type="checkbox" id="t-abatePhaseLen" checked onchange="doToggle('abatePhaseLen')"><span class="tog-t"></span></label>
+      </div>
+      <div class="field"><label>Phase 1 — % of full tax you pay<span class="hint">Biggest discount. E.g. 20 = you pay 20% of what full market tax would be (80% discount).</span></label>
+        <input type="number" id="abatePhase1Pct" value="20" min="0" max="100" step="5" onchange="updateAbatePreview();calculate()">
+        <label class="tog"><input type="checkbox" id="t-abatePhase1Pct" checked onchange="doToggle('abatePhase1Pct')"><span class="tog-t"></span></label>
+      </div>
+      <div class="field"><label>Phase 2 — % of full tax you pay<span class="hint">Discount is smaller. E.g. 40 = 60% discount.</span></label>
+        <input type="number" id="abatePhase2Pct" value="40" min="0" max="100" step="5" onchange="updateAbatePreview();calculate()">
+        <label class="tog"><input type="checkbox" id="t-abatePhase2Pct" checked onchange="doToggle('abatePhase2Pct')"><span class="tog-t"></span></label>
+      </div>
+      <div class="field"><label>Phase 3 — % of full tax you pay<span class="hint">Leave at 0 if abatement ends before this phase.</span></label>
+        <input type="number" id="abatePhase3Pct" value="60" min="0" max="100" step="5" onchange="updateAbatePreview();calculate()">
+        <label class="tog"><input type="checkbox" id="t-abatePhase3Pct" checked onchange="doToggle('abatePhase3Pct')"><span class="tog-t"></span></label>
+      </div>
+      <div class="field"><label>Phase 4 — % of full tax you pay<span class="hint">Leave at 0 if not applicable.</span></label>
+        <input type="number" id="abatePhase4Pct" value="80" min="0" max="100" step="5" onchange="updateAbatePreview();calculate()">
+        <label class="tog"><input type="checkbox" id="t-abatePhase4Pct" checked onchange="doToggle('abatePhase4Pct')"><span class="tog-t"></span></label>
+      </div>
+      <div class="field"><label>Phase 5 — % of full tax you pay<span class="hint">Leave at 0 if not applicable.</span></label>
+        <input type="number" id="abatePhase5Pct" value="100" min="0" max="100" step="5" onchange="updateAbatePreview();calculate()">
+        <label class="tog"><input type="checkbox" id="t-abatePhase5Pct" checked onchange="doToggle('abatePhase5Pct')"><span class="tog-t"></span></label>
+      </div>
+
+      <div class="sublabel" style="margin-top:12px">Tax Preview — Year by Year from Purchase</div>
+      <div id="abate-preview-table" style="font-size:10px;margin-top:6px;overflow-x:auto"></div>
+    </div>
+  </div>
+</div>
+
+<!-- BUYING COSTS -->
+<div class="sec">
+  <button class="stog" onclick="tog(this)">Buying Transaction Costs <span class="arr">▶</span></button>
+  <div class="sbody">
+    <p class="snote">One-time costs at purchase. NJ Mansion Tax (Graduated Percent Fee) is now ZERO for buyers — it was shifted to sellers as of July 10, 2025.</p>
+    <div class="field"><label>Buyer Closing Costs (%)<span class="hint">Title, attorney, recording, mortgage fees ~1.5–2.5%</span></label><input type="number" id="closingCosts" value="2.0" step="0.25" onchange="calculate()"><label class="tog"><input type="checkbox" id="t-closingCosts" checked onchange="doToggle('closingCosts')"><span class="tog-t"></span></label></div>
+    <div class="field"><label>Buyer Agent Commission (%)<span class="hint">Post-NAR 2024: buyer pays directly; ~2–3%; negotiable</span></label><input type="number" id="buyerAgentPct" value="2.5" step="0.25" onchange="calculate()"><label class="tog"><input type="checkbox" id="t-buyerAgentPct" checked onchange="doToggle('buyerAgentPct')"><span class="tog-t"></span></label></div>
+    <div class="field"><label>Moving Costs — Buy ($)</label><input type="number" id="movingBuy" value="3000" step="500" onchange="calculate()"><label class="tog"><input type="checkbox" id="t-movingBuy" checked onchange="doToggle('movingBuy')"><span class="tog-t"></span></label></div>
+  </div>
+</div>
+
+<!-- SELLING COSTS -->
+<div class="sec">
+  <button class="stog" onclick="tog(this)">Selling Transaction Costs <span class="arr">▶</span></button>
+  <div class="sbody">
+    <p class="snote">Applied against sale price when you exit. NJ Graduated Percent Fee (seller pays): 1% on $1M–$2M sale, 2% on $2M–$2.5M, 2.5% on $2.5M–$3M, 3% on $3M–$3.5M, 3.5% over $3.5M. Applied to ENTIRE price at that tier. Auto-calculated from projected sale price.</p>
+    <div class="field"><label>Seller's Agent Commission (%)<span class="hint">Listing agent; ~2.5–3%</span></label><input type="number" id="sellerAgentPct" value="2.5" step="0.25" onchange="calculate()"><label class="tog"><input type="checkbox" id="t-sellerAgentPct" checked onchange="doToggle('sellerAgentPct')"><span class="tog-t"></span></label></div>
+    <div class="field"><label>Buyer Agent Concession (%)<span class="hint">Seller offers to attract buyers; 0–2.5%; common in NJ</span></label><input type="number" id="sellerBAconc" value="2.0" step="0.25" onchange="calculate()"><label class="tog"><input type="checkbox" id="t-sellerBAconc" checked onchange="doToggle('sellerBAconc')"><span class="tog-t"></span></label></div>
+    <div class="field"><label>NJ Realty Transfer Fee — RTF (%)<span class="hint">Seller pays; ~0.4–1% of sale price; separate from Graduated Percent Fee</span></label><input type="number" id="rtfPct" value="0.5" step="0.1" onchange="calculate()"><label class="tog"><input type="checkbox" id="t-rtfPct" checked onchange="doToggle('rtfPct')"><span class="tog-t"></span></label></div>
+    <div class="field"><label>Seller Misc. Closing (%)<span class="hint">Attorney, title, staging, etc.; ~0.5%</span></label><input type="number" id="sellerMiscPct" value="0.5" step="0.25" onchange="calculate()"><label class="tog"><input type="checkbox" id="t-sellerMiscPct" checked onchange="doToggle('sellerMiscPct')"><span class="tog-t"></span></label></div>
+    <p class="snote" style="margin-top:8px">NJ Graduated Percent Fee (seller, on sales ≥$1M) is auto-calculated below based on projected sale price — no manual input needed.</p>
+  </div>
+</div>
+
+<!-- MARKET -->
+<div class="sec">
+  <button class="stog" onclick="tog(this)">Market &amp; Appreciation <span class="arr">▶</span></button>
+  <div class="sbody">
+    <div class="field"><label>Base Appreciation (%/yr)<span class="hint">WNY condos: ~3–4% historically. Lower than SFH.</span></label><input type="number" id="appreciation" value="3.5" step="0.25" onchange="calculate()"><label class="tog"><input type="checkbox" id="t-appreciation" checked onchange="doToggle('appreciation')"><span class="tog-t"></span></label></div>
+    <div class="field"><label>Market Scenario<span class="hint">Adjusts appreciation rate</span></label>
+      <select id="marketScenario" onchange="calculate()">
+        <option value="base">Base Case (±0%)</option>
+        <option value="bull">Bull Market (+2%)</option>
+        <option value="bear">Bear Market (−2%)</option>
+        <option value="crash">Crash (−5%)</option>
+        <option value="flat">Flat (0% appreciation)</option>
+      </select>
+      <label class="tog"><input type="checkbox" id="t-marketScenario" checked onchange="doToggle('marketScenario')"><span class="tog-t"></span></label>
+    </div>
+    <div class="field"><label>Condo vs SFH Discount (%)<span class="hint">Condos typically 0.5–1% slower than SFH</span></label><input type="number" id="condoDiscount" value="0.5" step="0.25" onchange="calculate()"><label class="tog"><input type="checkbox" id="t-condoDiscount" checked onchange="doToggle('condoDiscount')"><span class="tog-t"></span></label></div>
+  </div>
+</div>
+
+<!-- RENTING -->
+<div class="sec">
+  <button class="stog open" onclick="tog(this)">Renting Costs <span class="arr">▶</span></button>
+  <div class="sbody open">
+    <div class="field"><label>Base Monthly Rent ($)<span class="hint">Comparable WNY unit; $3,000–$4,500 typical</span></label><input type="number" id="monthlyRent" value="3200" step="50" onchange="calculate()"><label class="tog"><input type="checkbox" id="t-monthlyRent" checked onchange="doToggle('monthlyRent')"><span class="tog-t"></span></label></div>
+    <div class="field"><label>Annual Rent Increase (%)<span class="hint">NJ avg ~4–6%/yr recent years</span></label><input type="number" id="rentIncrease" value="4.5" step="0.25" onchange="calculate()"><label class="tog"><input type="checkbox" id="t-rentIncrease" checked onchange="doToggle('rentIncrease')"><span class="tog-t"></span></label></div>
+    <div class="sublabel">Monthly Add-On Fees (added to rent)</div>
+    <div class="field"><label>Amenity Fee ($/mo)<span class="hint">Gym, pool, rooftop, concierge — charged separately by many WNY buildings</span></label><input type="number" id="amenityFee" value="100" step="25" onchange="calculate()"><label class="tog"><input type="checkbox" id="t-amenityFee" checked onchange="doToggle('amenityFee')"><span class="tog-t"></span></label></div>
+    <div class="field"><label>Pet Fee ($/mo)<span class="hint">Per pet monthly; set 0 if N/A</span></label><input type="number" id="petFee" value="0" step="25" onchange="calculate()"><label class="tog"><input type="checkbox" id="t-petFee" checked onchange="doToggle('petFee')"><span class="tog-t"></span></label></div>
+    <div class="field"><label>Parking Fee ($/mo)<span class="hint">WNY garage parking ~$200–$350/mo separate</span></label><input type="number" id="parkingFee" value="250" step="25" onchange="calculate()"><label class="tog"><input type="checkbox" id="t-parkingFee" checked onchange="doToggle('parkingFee')"><span class="tog-t"></span></label></div>
+    <div class="field"><label>Add-on Fee Annual Increase (%)</label><input type="number" id="addonIncr" value="3" step="0.5" onchange="calculate()"><label class="tog"><input type="checkbox" id="t-addonIncr" checked onchange="doToggle('addonIncr')"><span class="tog-t"></span></label></div>
+    <div class="sublabel">One-Time Rent Costs</div>
+    <div class="field"><label>Security Deposit (months)<span class="hint">Refundable at end of lease</span></label><input type="number" id="secDeposit" value="2" min="0" max="3" step="1" onchange="calculate()"><label class="tog"><input type="checkbox" id="t-secDeposit" checked onchange="doToggle('secDeposit')"><span class="tog-t"></span></label></div>
+    <div class="field"><label>Broker Fee (months rent)<span class="hint">NJ: typically 1 month; non-refundable</span></label><input type="number" id="brokerFee" value="1" min="0" max="2" step="0.5" onchange="calculate()"><label class="tog"><input type="checkbox" id="t-brokerFee" checked onchange="doToggle('brokerFee')"><span class="tog-t"></span></label></div>
+    <div class="field"><label>Moving Costs — Rent ($)</label><input type="number" id="movingRent" value="2000" step="500" onchange="calculate()"><label class="tog"><input type="checkbox" id="t-movingRent" checked onchange="doToggle('movingRent')"><span class="tog-t"></span></label></div>
+    <div class="field"><label>Renter's Insurance ($/yr)</label><input type="number" id="renterIns" value="300" step="50" onchange="calculate()"><label class="tog"><input type="checkbox" id="t-renterIns" checked onchange="doToggle('renterIns')"><span class="tog-t"></span></label></div>
+  </div>
+</div>
+
+<!-- TAX -->
+<div class="sec">
+  <button class="stog open" onclick="tog(this)">Tax, Income &amp; NJ Benefits <span class="arr">▶</span></button>
+  <div class="sbody open">
+    <div class="abate-box" style="color:var(--dim)">Enter your household income to auto-calculate your NJ state income tax (SALT), ANCHOR rebate eligibility, and NJ property tax deduction benefit. Or override any field manually.</div>
+    <div class="sublabel">Household Income</div>
+    <div class="field"><label>Gross Household Income ($)<span class="hint">Used to calculate ANCHOR eligibility, SALT, NJ prop tax deduction</span></label>
+      <input type="number" id="householdIncome" value="150000" step="5000" onchange="autoFillTax();calculate()">
+      <label class="tog"><input type="checkbox" id="t-householdIncome" checked onchange="doToggle('householdIncome')"><span class="tog-t"></span></label>
+    </div>
+    <div class="field"><label>Filing Status</label>
+      <select id="filingStatus" onchange="autoFillTax();calculate()"><option value="single">Single ($14,600 fed std)</option><option value="married" selected>Married ($29,200 fed std)</option></select>
+      <label class="tog"><input type="checkbox" id="t-filingStatus" checked onchange="doToggle('filingStatus')"><span class="tog-t"></span></label>
+    </div>
+    <div class="sublabel">Tax Brackets (auto-filled from income — override if needed)</div>
+    <div class="field"><label>Federal Tax Bracket (%)<span class="hint">Marginal rate; auto-set from income</span></label>
+      <select id="fedBracket" onchange="calculate()"><option value="10">10%</option><option value="12">12%</option><option value="22">22%</option><option value="24" selected>24%</option><option value="32">32%</option><option value="35">35%</option><option value="37">37%</option></select>
+      <label class="tog"><input type="checkbox" id="t-fedBracket" checked onchange="doToggle('fedBracket')"><span class="tog-t"></span></label>
+    </div>
+    <div class="field"><label>NJ State Tax Bracket (%)<span class="hint">Marginal rate; auto-set from income</span></label>
+      <select id="njBracket" onchange="calculate()"><option value="1.4">1.4%</option><option value="1.75">1.75%</option><option value="2.45">2.45%</option><option value="3.5">3.5%</option><option value="5.525">5.525%</option><option value="6.37" selected>6.37%</option><option value="8.97">8.97%</option><option value="10.75">10.75%</option></select>
+      <label class="tog"><input type="checkbox" id="t-njBracket" checked onchange="doToggle('njBracket')"><span class="tog-t"></span></label>
+    </div>
+    <div class="sublabel">Federal Deductions</div>
+    <div class="field"><label>Itemize Federal Deductions?<span class="hint">Gets you mortgage interest deduction; only helps if total itemized > std deduction</span></label>
+      <select id="doItemize" onchange="calculate()"><option value="yes" selected>Yes — itemize</option><option value="no">No — standard deduction</option></select>
+      <label class="tog"><input type="checkbox" id="t-doItemize" checked onchange="doToggle('doItemize')"><span class="tog-t"></span></label>
+    </div>
+    <div class="field"><label>Other SALT Used ($)<span class="hint">Auto-filled: NJ state income tax paid; uses part of $10K federal SALT cap</span></label>
+      <input type="number" id="saltUsed" value="9000" step="500" onchange="calculate()">
+      <label class="tog"><input type="checkbox" id="t-saltUsed" checked onchange="doToggle('saltUsed')"><span class="tog-t"></span></label>
+    </div>
+    <div class="sublabel">NJ State Tax Benefits (homeowner only)</div>
+    <div class="field"><label>NJ Property Tax Deduction (on NJ-1040)<span class="hint">NJ allows deducting prop taxes paid up to $15K on NJ state return — separate from federal SALT cap. Toggle off if you take the NJ credit instead.</span></label>
+      <select id="njPropTaxDed" onchange="calculate()"><option value="yes" selected>Yes — take NJ deduction</option><option value="no">No — take NJ $50 credit instead</option></select>
+      <label class="tog"><input type="checkbox" id="t-njPropTaxDed" checked onchange="doToggle('njPropTaxDed')"><span class="tog-t"></span></label>
+    </div>
+    <div class="sublabel">NJ ANCHOR Rebate (homeowner)</div>
+    <div class="abate-box" style="color:var(--dim)">ANCHOR is a direct annual cash rebate from NJ. Homeowners ≤$150K income get $1,500/yr; $150K–$250K get $1,000/yr; over $250K not eligible. Auto-calculated from your income. <strong style="color:var(--danger)">⚠ If your building has a PILOT/abatement agreement, homeowners are NOT eligible for ANCHOR.</strong></div>
+    <div class="field"><label>ANCHOR Eligible?<span class="hint">Toggle off if: income >$250K, PILOT building, or non-primary residence</span></label>
+      <select id="anchorEligible" onchange="calculate()"><option value="yes" selected>Yes — eligible</option><option value="no">No — not eligible</option></select>
+      <label class="tog"><input type="checkbox" id="t-anchorEligible" checked onchange="doToggle('anchorEligible')"><span class="tog-t"></span></label>
+    </div>
+    <div class="field"><label>ANCHOR Annual Benefit ($)<span class="hint">Auto-calculated from income; override if needed</span></label>
+      <input type="number" id="anchorBenefit" value="1500" step="250" onchange="calculate()">
+      <label class="tog"><input type="checkbox" id="t-anchorBenefit" checked onchange="doToggle('anchorBenefit')"><span class="tog-t"></span></label>
+    </div>
+    <div class="field"><label>ANCHOR Inflation (%/yr)<span class="hint">Program amounts have been stable; use 0 to be conservative</span></label>
+      <input type="number" id="anchorInflation" value="0" step="1" onchange="calculate()">
+      <label class="tog"><input type="checkbox" id="t-anchorInflation" checked onchange="doToggle('anchorInflation')"><span class="tog-t"></span></label>
+    </div>
+    <div class="sublabel">Capital Gains at Sale</div>
+    <div class="field"><label>Cap Gains Exclusion?<span class="hint">$250K single / $500K married; primary residence 2+ yrs; NJ honors federal exclusion</span></label>
+      <select id="capGainsExcl" onchange="calculate()"><option value="yes" selected>Yes — primary 2+ yrs</option><option value="no">No — short hold or investment</option></select>
+      <label class="tog"><input type="checkbox" id="t-capGainsExcl" checked onchange="doToggle('capGainsExcl')"><span class="tog-t"></span></label>
+    </div>
+    <div class="field"><label>Federal Long-term Cap Gains Rate (%)<span class="hint">On gain above exclusion</span></label>
+      <select id="capGainsRate" onchange="calculate()"><option value="0">0%</option><option value="15" selected>15%</option><option value="20">20%</option></select>
+      <label class="tog"><input type="checkbox" id="t-capGainsRate" checked onchange="doToggle('capGainsRate')"><span class="tog-t"></span></label>
+    </div>
+    <div class="field"><label>NJ Cap Gains Rate (%)<span class="hint">NJ taxes gains as ordinary income at your NJ bracket — no preferential rate</span></label>
+      <select id="njCapGainsRate" onchange="calculate()"><option value="5.525">5.525%</option><option value="6.37" selected>6.37%</option><option value="8.97">8.97%</option><option value="10.75">10.75%</option></select>
+      <label class="tog"><input type="checkbox" id="t-njCapGainsRate" checked onchange="doToggle('njCapGainsRate')"><span class="tog-t"></span></label>
+    </div>
+  </div>
+</div>
+
+<!-- INVESTING -->
+<div class="sec">
+  <button class="stog" onclick="tog(this)">Opportunity Cost &amp; Investing <span class="arr">▶</span></button>
+  <div class="sbody">
+    <p class="snote">Renter invests: (1) the up-front cash difference vs. buyer, and (2) the monthly cost difference each month. If renting costs more than buying in a given month, that difference reduces the portfolio.</p>
+    <div class="field"><label>Gross Investment Return (%/yr)<span class="hint">S&P 500 historical ~7–10% nominal; use 5–7% real</span></label><input type="number" id="investReturn" value="7.5" step="0.25" onchange="calculate()"><label class="tog"><input type="checkbox" id="t-investReturn" checked onchange="doToggle('investReturn')"><span class="tog-t"></span></label></div>
+    <div class="field"><label>Investment Tax Drag (%/yr)<span class="hint">Taxable acct: ~0.3–0.5%; tax-adv IRA/401k: ~0.1%</span></label><input type="number" id="investDrag" value="0.3" step="0.1" onchange="calculate()"><label class="tog"><input type="checkbox" id="t-investDrag" checked onchange="doToggle('investDrag')"><span class="tog-t"></span></label></div>
+    <div class="field"><label>Extra Monthly Savings ($)<span class="hint">Additional amount renter saves beyond cost difference</span></label><input type="number" id="extraSavings" value="0" step="50" onchange="calculate()"><label class="tog"><input type="checkbox" id="t-extraSavings" checked onchange="doToggle('extraSavings')"><span class="tog-t"></span></label></div>
+  </div>
+</div>
+
+<!-- LIFESTYLE -->
+<div class="sec">
+  <button class="stog" onclick="tog(this)">Lifestyle &amp; Location Value <span class="arr">▶</span></button>
+  <div class="sbody">
+    <p class="snote">Non-financial annual values credited to the buy side. These improve the buy-side score.</p>
+    <div class="field"><label>Commute Savings vs Renting ($/mo)<span class="hint">WNY is steps from NYC PATH — premium location</span></label><input type="number" id="commuteVal" value="150" step="25" onchange="calculate()"><label class="tog"><input type="checkbox" id="t-commuteVal" checked onchange="doToggle('commuteVal')"><span class="tog-t"></span></label></div>
+    <div class="field"><label>Ownership Premium ($/mo)<span class="hint">Stability, ability to renovate, pets, etc.</span></label><input type="number" id="lifestylePrem" value="0" step="25" onchange="calculate()"><label class="tog"><input type="checkbox" id="t-lifestylePrem" checked onchange="doToggle('lifestylePrem')"><span class="tog-t"></span></label></div>
+  </div>
+</div>
+
+<!-- HORIZON -->
+<div class="sec">
+  <button class="stog open" onclick="tog(this)">Analysis Horizon <span class="arr">▶</span></button>
+  <div class="sbody open">
+    <div class="field"><label>Max Years to Model (2–30)</label><input type="number" id="maxYears" value="30" min="2" max="30" step="1" onchange="calculate()"></div>
+    <div class="field"><label>★ Key Sell Year</label><input type="number" id="sellYear" value="5" min="1" max="30" step="1" onchange="calculate()"></div>
+  </div>
+</div>
+
+<div style="padding:12px 20px 18px"><button class="cbtn" onclick="calculate()">▶ RUN ANALYSIS</button></div>
+</div>
+</div>
+
+<!-- ═══════════ RESULTS ═══════════ -->
+<div class="rcol">
+  <div id="verdict" class="verdict">
+    <div class="vlabel">Verdict at Key Sell Year</div>
+    <div class="vtitle" id="vt">Configure inputs and click Run Analysis</div>
+    <div class="vnum" id="vn">—</div>
+    <div class="vdesc" id="vd">Adjust inputs in the sidebar. Toggle variables on/off to see sensitivity.</div>
+  </div>
+
+  <div class="mgrd">
+    <div class="met"><div class="mlbl">Down Payment</div><div class="mval a" id="m-down">—</div><div class="msub">Equity upfront at purchase</div></div>
+    <div class="met"><div class="mlbl">Total Buy Upfront</div><div class="mval a" id="m-upfront">—</div><div class="msub">Down + closing + buyer agent fees</div></div>
+    <div class="met"><div class="mlbl">Monthly P&amp;I</div><div class="mval b" id="m-pandi">—</div><div class="msub">Principal + interest only</div></div>
+    <div class="met"><div class="mlbl">All-in Buy/mo (Yr 1)</div><div class="mval b" id="m-buytotal">—</div><div class="msub">P&amp;I + HOA + tax + ins + maint</div></div>
+    <div class="met"><div class="mlbl">All-in Rent/mo (Yr 1)</div><div class="mval r" id="m-rentyr1">—</div><div class="msub">Rent + amenity + pet + parking + ins</div></div>
+    <div class="met"><div class="mlbl">Monthly Gap (Buy−Rent)</div><div class="mval g" id="m-modiff">—</div><div class="msub">Yr 1; renter invests this difference</div></div>
+    <div class="met"><div class="mlbl">Break-even Year</div><div class="mval g" id="m-breakeven">—</div><div class="msub">Buy net wealth overtakes rent</div></div>
+    <div class="met"><div class="mlbl">Home Value @ Sell Yr</div><div class="mval g" id="m-homeval">—</div><div class="msub">Projected at key sell year</div></div>
+    <div class="met"><div class="mlbl">Gross Equity @ Sell Yr</div><div class="mval a" id="m-grosseq">—</div><div class="msub">Value minus remaining loan</div></div>
+    <div class="met"><div class="mlbl">Net Equity @ Sell Yr</div><div class="mval a" id="m-equity">—</div><div class="msub">After all selling costs</div></div>
+    <div class="met"><div class="mlbl">Total Sell-Side Fees</div><div class="mval r" id="m-sellfees">—</div><div class="msub">Agent + Grad.% Fee + RTF + misc</div></div>
+    <div class="met"><div class="mlbl">Total Tax Benefits (cumul.)</div><div class="mval b" id="m-taxsave">—</div><div class="msub">Mort.int. + NJ deduction + ANCHOR</div></div>
+    <div class="met"><div class="mlbl">ANCHOR Rebate (cumul.)</div><div class="mval b" id="m-anchor">—</div><div class="msub">NJ annual cash rebate to homeowner</div></div>
+    <div class="met"><div class="mlbl">NJ Prop Tax Ded. (cumul.)</div><div class="mval b" id="m-njtaxded">—</div><div class="msub">NJ-1040 deduction benefit</div></div>
+    <div class="met"><div class="mlbl">Cap Gains Tax @ Sell</div><div class="mval r" id="m-cgtax">—</div><div class="msub">Fed LTCG + NJ ordinary rate</div></div>
+    <div class="met"><div class="mlbl">Renter Portfolio</div><div class="mval r" id="m-port">—</div><div class="msub">Invested capital at sell year</div></div>
+    <div class="met"><div class="mlbl">Buy Net Wealth</div><div class="mval b" id="m-buyw">—</div><div class="msub">Net proceeds + tax savings + lifestyle</div></div>
+    <div class="met"><div class="mlbl">Rent Net Wealth</div><div class="mval r" id="m-rentw">—</div><div class="msub">Investment portfolio + sec deposit</div></div>
+    <div class="met"><div class="mlbl">Price / Rent Ratio</div><div class="mval g" id="m-prr">—</div><div class="msub">&lt;15 buy · 15–20 neutral · &gt;20 rent</div></div>
+    <div class="met"><div class="mlbl">Eff. Prop Tax / Yr 1</div><div class="mval r" id="m-proptax">—</div><div class="msub">WNY: genRate × assessed% × value</div></div>
+  </div>
+
+  <div class="panel">
+    <div class="tabs">
+      <button class="tb on" onclick="switchTab(this,'cw')">Net Wealth</button>
+      <button class="tb" onclick="switchTab(this,'cc')">Monthly Cost</button>
+      <button class="tb" onclick="switchTab(this,'ce')">Equity Build</button>
+      <button class="tb" onclick="switchTab(this,'ck')">Cash Spent</button>
+    </div>
+    <div id="cw" class="tp on">
+      <div class="ctitle">Net Wealth Over Time
+        <div class="li"><div class="ld" style="background:var(--buy)"></div><span>BUY</span></div>
+        <div class="li"><div class="ld" style="background:var(--rent)"></div><span>RENT</span></div>
+      </div><canvas id="wealthChart"></canvas>
+    </div>
+    <div id="cc" class="tp">
+      <div class="ctitle">Monthly All-in Cost
+        <div class="li"><div class="ld" style="background:var(--buy)"></div><span>BUY/mo (gross)</span></div>
+        <div class="li"><div class="ld" style="background:var(--rent)"></div><span>RENT total/mo</span></div>
+      </div><canvas id="cashChart"></canvas>
+    </div>
+    <div id="ce" class="tp">
+      <div class="ctitle">Equity vs Loan Balance
+        <div class="li"><div class="ld" style="background:var(--accent)"></div><span>Home Value</span></div>
+        <div class="li"><div class="ld" style="background:var(--buy)"></div><span>Gross Equity</span></div>
+        <div class="li"><div class="ld" style="background:#374151"></div><span>Loan Balance</span></div>
+      </div><canvas id="equityChart"></canvas>
+    </div>
+    <div id="ck" class="tp">
+      <div class="ctitle">Cumulative Gross Cash Spent (no equity credit)
+        <div class="li"><div class="ld" style="background:var(--buy)"></div><span>BUY cumul.</span></div>
+        <div class="li"><div class="ld" style="background:var(--rent)"></div><span>RENT cumul.</span></div>
+      </div><canvas id="cumulChart"></canvas>
+    </div>
+  </div>
+
+  <div class="twrap">
+    <div class="th2"><span>Year-by-Year Breakdown</span><span id="sc-lbl" style="color:var(--accent)"></span></div>
+    <div class="tsc">
+      <table>
+        <thead><tr>
+          <th>Year</th>
+          <th class="bc">Home Val.</th><th class="bc">Loan Bal.</th><th class="bc">Gross Eq.</th><th class="bc">Net Eq.†</th>
+          <th class="bc">Yr Interest</th><th class="bc">Prop Tax</th><th class="bc">Full Tax</th><th class="bc">Abate Saving</th><th class="bc">Tax Saved</th><th class="bc">Buy/mo</th><th class="bc">Buy Net $</th>
+          <th class="rc">Base Rent</th><th class="rc">Add-ons/mo</th><th class="rc">Rent+Ins/mo</th><th class="rc">Cumul Rent</th>
+          <th class="rc">Portfolio</th><th class="rc">Rent Net $</th><th>Δ B−R</th>
+        </tr></thead>
+        <tbody id="ytbody"></tbody>
+      </table>
+    </div>
+    <div style="padding:8px 14px;font-size:10px;color:var(--dim)">
+      † Net Equity = Gross Equity − all selling costs (seller agent + buyer concession + RTF + NJ Graduated % Fee + misc).
+      Buy Net Wealth = Net Equity − cap gains tax + cumulative mortgage interest tax savings + lifestyle value.
+      Rent Net Wealth = investment portfolio compounded at net return rate; initial capital = buy upfront − rent upfront; monthly contributions = (buy effective monthly) − (rent monthly).
+      🏷 = year is within abatement period. <strong style="color:var(--buy)">Prop Tax (green)</strong> = abated amount paid.
+      <strong style="color:var(--dim)">Full Tax</strong> = what you'd owe without abatement.
+      <strong style="color:var(--buy)">Abate Saving</strong> = annual tax savings from abatement.
+      ★ = Key Sell Year.
+    </div>
+  </div>
+
+  <div class="twrap">
+    <div class="th2"><span>Full Cost Breakdown at Key Sell Year</span></div>
+    <div id="breakdown" style="padding:22px;font-size:11px"></div>
+  </div>
+
+  <div id="ibox" class="aside" style="display:none">
+    <strong style="display:block;margin-bottom:8px;color:var(--text);font-family:'Syne',sans-serif;font-size:10px;letter-spacing:.1em;text-transform:uppercase">Model Insights</strong>
+    <div id="itext"></div>
+  </div>
+
+  <div class="aside">
+    <strong>Disclaimer &amp; Verified Facts:</strong> Educational only — not legal, financial, or tax advice. Key verified facts for West New York, NJ: (1) General Tax Rate 8.259/per $100 assessed, Assessment Ratio ~20.56% → effective rate ~1.70% of market value (NJ.gov 2024/2025 data). (2) NJ Graduated Percent Fee (old "Mansion Tax"): as of July 10, 2025, paid by SELLER not buyer — $0 buyer cost for new purchases. Seller pays 1% (sales $1M–$2M), 2% ($2M–$2.5M), tiered flat rate on entire price. (3) NJ Realty Transfer Fee (RTF): paid by seller, separate from Graduated % Fee. (4) Post-2024 NAR settlement: buyer agent fees are now a direct buyer cost, not rolled into seller's commission. (5) SALT deduction cap: $10,000 federal cap significantly limits NJ property tax deductibility. Consult a licensed NJ attorney, CPA, and mortgage broker before decisions.
+  </div>
+</div>
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script>
+// ── HELPERS ──────────────────────────────────────────────────────────────────
+const CH = {};
+function tog(btn){btn.classList.toggle('open');btn.nextElementSibling.classList.toggle('open')}
+function switchTab(btn,id){
+  btn.closest('.panel').querySelectorAll('.tb').forEach(b=>b.classList.remove('on'));
+  btn.closest('.panel').querySelectorAll('.tp').forEach(p=>p.classList.remove('on'));
+  btn.classList.add('on');document.getElementById(id).classList.add('on');
+}
+function el(id){return document.getElementById(id)}
+function getRaw(id){return parseFloat(el(id).value)||0}
+function getStr(id){return el(id).value}
+// Read value — returns 0 if the toggle for this field is turned off
+function v(id){
+  const cb=el('t-'+id);
+  if(cb&&!cb.checked) return 0;
+  return getRaw(id);
+}
+// Read select string — returns safe default if toggled off
+function vs(id){
+  const cb=el('t-'+id);
+  if(cb&&!cb.checked){
+    if(id==='doItemize')      return 'no';
+    if(id==='capGainsExcl')   return 'no';
+    if(id==='capGainsRate')   return '0';
+    if(id==='njCapGainsRate') return '0';
+    if(id==='abateActive')    return 'no';
+    if(id==='fedBracket')     return '0';
+    if(id==='njBracket')      return '0';
+    if(id==='filingStatus')   return 'single';
+    if(id==='marketScenario') return 'base';
+    if(id==='njPropTaxDed')   return 'no';
+    if(id==='anchorEligible') return 'no';
+  }
+  return el(id)?el(id).value:'';
+}
+
+// Update abatement timeline info box and preview table
+function updateAbatePreview(){
+  const abateOn   = el('abateActive') && el('abateActive').value === 'yes';
+  const allFields = el('abate-all-fields');
+  if(allFields) allFields.style.opacity = abateOn ? '1' : '0.4';
+  if(!abateOn){ const p=el('abate-preview-table'); if(p) p.innerHTML=''; return; }
+
+  const startYr  = Math.round(getRaw('abateStartYear'));
+  const totalYrs = Math.max(1, Math.round(getRaw('abateTotalYrs')));
+  const purchYr  = Math.round(getRaw('abatePurchaseYear'));
+  const curTax   = getRaw('abateCurrentTax');
+  const annIncr  = getRaw('abateAnnualIncrease') / 100;
+  const phaseLen = Math.max(1, Math.round(getRaw('abatePhaseLen') || 5));
+  const phases   = [
+    getRaw('abatePhase1Pct')/100, getRaw('abatePhase2Pct')/100,
+    getRaw('abatePhase3Pct')/100, getRaw('abatePhase4Pct')/100,
+    getRaw('abatePhase5Pct')/100
+  ];
+  const expiryYr = startYr + totalYrs;
+  const elapsed  = Math.max(0, purchYr - startYr);
+  const remaining= Math.max(0, totalYrs - elapsed);
+
+  // Info banner
+  const infoBox = el('abate-timeline-info');
+  if(infoBox){
+    if(remaining === 0){
+      infoBox.innerHTML = '<strong style="color:var(--danger)">⚠ Abatement already expired before ' + purchYr + '.</strong> Full market taxes from day one.';
+    } else {
+      const absYr1      = elapsed + 1;
+      const curPhaseIdx = Math.min(Math.floor((absYr1-1)/phaseLen), phases.length-1);
+      const curPhasePct = Math.round((phases[curPhaseIdx]||1)*100);
+      const curPhaseEnd = (curPhaseIdx+1)*phaseLen;
+      const yrsInPhase  = Math.max(0, curPhaseEnd - elapsed);
+      infoBox.innerHTML =
+        '<strong style="color:var(--text)">Elapsed:</strong> ' + elapsed + ' yrs &nbsp;·&nbsp; ' +
+        '<strong style="color:var(--buy)">Remaining: ' + remaining + ' yrs</strong> &nbsp;·&nbsp; ' +
+        '<strong style="color:var(--danger)">Expires: ' + expiryYr + '</strong><br>' +
+        '<span style="color:var(--accent)">You are in Phase ' + (curPhaseIdx+1) + ' — paying <strong>' + curPhasePct + '%</strong> of full market tax (' + (100-curPhasePct) + '% discount). ' +
+        (yrsInPhase > 0 ? yrsInPhase + ' yr' + (yrsInPhase!==1?'s':'') + ' until discount shrinks to next level.' : 'Phase changes at purchase.') + '</span>';
+    }
+  }
+
+  // Preview table
+  const previewEl = el('abate-preview-table');
+  if(!previewEl) return;
+  const maxPrev = Math.min(Math.max(remaining + 3, 8), 22);
+  const pp      = getRaw('purchasePrice') || 650000;
+  const gtr     = getRaw('genTaxRate') / 100;
+  const ar      = getRaw('assessRatio') / 100;
+  const apprE   = (getRaw('appreciation')||3.5)/100 - (getRaw('condoDiscount')||0.5)/100;
+
+  // Build phase schedule legend
+  let legend = '<div style="color:var(--accent);margin-bottom:8px;font-size:9px;line-height:1.7"><strong style="color:var(--text)">Discount schedule (from abatement start, not purchase):</strong> ';
+  let usedPhases = 0;
+  for(let i=0;i<phases.length;i++){
+    const s = i*phaseLen+1, e = Math.min((i+1)*phaseLen, totalYrs);
+    if(s > totalYrs) break;
+    const pct = Math.round(phases[i]*100);
+    const disc = 100-pct;
+    legend += 'Yrs ' + s + '–' + e + ': pay <strong>' + pct + '%</strong> (' + disc + '% discount)';
+    usedPhases++;
+    if(e < totalYrs) legend += ' &nbsp;→&nbsp; ';
+  }
+  legend += ' &nbsp;→&nbsp; After yr ' + totalYrs + ': <strong style="color:var(--danger)">100% full tax</strong></div>';
+
+  let rows = legend + '<table style="width:100%;border-collapse:collapse;font-size:10px"><thead>' +
+    '<tr style="border-bottom:1px solid var(--border)">' +
+    '<th style="text-align:left;padding:3px 6px;color:var(--dim)">Yr</th>' +
+    '<th style="text-align:left;padding:3px 6px;color:var(--dim)">Calendar</th>' +
+    '<th style="text-align:right;padding:3px 6px;color:var(--dim)">Phase</th>' +
+    '<th style="text-align:right;padding:3px 6px;color:var(--dim)">Discount</th>' +
+    '<th style="text-align:right;padding:3px 6px;color:var(--buy)">Your Tax</th>' +
+    '<th style="text-align:right;padding:3px 6px;color:var(--dim)">Full Mkt Tax</th>' +
+    '<th style="text-align:right;padding:3px 6px;color:var(--buy)">You Save/yr</th>' +
+    '</tr></thead><tbody>';
+
+  for(let y=1; y<=maxPrev; y++){
+    const calYear = purchYr + y - 1;
+    const hv      = pp * Math.pow(1+apprE, y);
+    const fullTax = hv * gtr * ar;
+    const absYr   = elapsed + y;
+    let abatedTax, phaseLabel, discountLabel, rowBg='', textColor;
+
+    if(remaining === 0 || y > remaining){
+      abatedTax    = fullTax;
+      phaseLabel   = y === remaining+1 ? '⚠ Expired' : 'Full tax';
+      discountLabel= '0%';
+      textColor    = y === remaining+1 ? 'var(--danger)' : 'var(--dim)';
+      if(y === remaining+1) rowBg = 'background:rgba(248,113,113,0.08)';
+    } else {
+      const phaseIdx  = Math.min(Math.floor((absYr-1)/phaseLen), phases.length-1);
+      const phasePct  = phases[phaseIdx] !== undefined ? phases[phaseIdx] : 1.0;
+      const phaseTax  = fullTax * phasePct;
+      const anchorTax = curTax * Math.pow(1+annIncr, y-1);
+      abatedTax       = Math.max(phaseTax, anchorTax);
+      phaseLabel      = 'Ph' + (phaseIdx+1) + ' 🏷';
+      discountLabel   = Math.round((1-phasePct)*100) + '%';
+      textColor       = 'var(--buy)';
+      // Highlight when phase is about to change
+      if(absYr % phaseLen === 0 && y < remaining) rowBg = 'background:rgba(251,191,36,.04)';
+    }
+
+    const saving = Math.max(0, fullTax - abatedTax);
+    rows += '<tr style="border-bottom:1px solid var(--border);' + rowBg + '">' +
+      '<td style="padding:3px 6px;color:var(--dim)">Yr ' + y + '</td>' +
+      '<td style="padding:3px 6px;color:var(--dim)">' + calYear + '</td>' +
+      '<td style="padding:3px 6px;text-align:right;color:' + textColor + '">' + phaseLabel + '</td>' +
+      '<td style="padding:3px 6px;text-align:right;color:var(--dim)">' + discountLabel + '</td>' +
+      '<td style="padding:3px 6px;text-align:right;color:' + textColor + '">$' + Math.round(abatedTax).toLocaleString() + '</td>' +
+      '<td style="padding:3px 6px;text-align:right;color:var(--dim)">$' + Math.round(fullTax).toLocaleString() + '</td>' +
+      '<td style="padding:3px 6px;text-align:right;color:' + (saving>0?'var(--buy)':'var(--dim)') + '">' + (saving>0 ? '+$'+Math.round(saving).toLocaleString() : '—') + '</td>' +
+    '</tr>';
+  }
+  rows += '</tbody></table>';
+  previewEl.innerHTML = rows;
+}
+
+
+// Auto-fill tax brackets and SALT from household income
+// Federal 2025 brackets (married filing jointly)
+// NJ 2025 brackets
+function autoFillTax(){
+  const income = getRaw('householdIncome');
+  const status = el('filingStatus').value;
+  const married = status === 'married';
+
+  // ── Federal marginal bracket ──
+  let fedB = '22';
+  if(married){
+    if(income<=23200)       fedB='10';
+    else if(income<=94300)  fedB='12';
+    else if(income<=201050) fedB='22';
+    else if(income<=383900) fedB='24';
+    else if(income<=487450) fedB='32';
+    else if(income<=731200) fedB='35';
+    else                    fedB='37';
+  } else {
+    if(income<=11600)       fedB='10';
+    else if(income<=47150)  fedB='12';
+    else if(income<=100525) fedB='22';
+    else if(income<=191950) fedB='24';
+    else if(income<=243725) fedB='32';
+    else if(income<=609350) fedB='35';
+    else                    fedB='37';
+  }
+  if(el('fedBracket')) el('fedBracket').value = fedB;
+
+  // ── NJ marginal bracket ──
+  // NJ uses same brackets for single and married (unlike federal)
+  let njB = '1.4';
+  if(income<=20000)       njB='1.4';
+  else if(income<=35000)  njB='1.75';
+  else if(income<=40000)  njB='2.45';
+  else if(income<=75000)  njB='3.5';
+  else if(income<=500000) njB='5.525';  // most households land here
+  // More precise NJ tiers:
+  if(income>500000)       njB='8.97';
+  if(income>1000000)      njB='10.75';
+  // Practical correction: NJ has sub-tiers within $75K-$500K
+  if(income>150000 && income<=500000) njB='6.37';
+  if(income>75000  && income<=150000) njB='5.525';
+  if(el('njBracket')) el('njBracket').value = njB;
+
+  // ── NJ state income tax estimate (for SALT auto-fill) ──
+  // Approximate NJ income tax using effective rate estimate
+  // Use simple tiered calculation for common income ranges
+  let njTaxEst = 0;
+  const njTiers = married
+    ? [ [20000,0.014],[35000,0.0175],[40000,0.0245],[75000,0.035],
+        [500000,0.05525],[1000000,0.0637],[Infinity,0.0897] ]
+    : [ [20000,0.014],[35000,0.0175],[40000,0.0245],[75000,0.035],
+        [500000,0.05525],[1000000,0.0637],[Infinity,0.0897] ];
+  let prev=0;
+  for(const [cap,rate] of njTiers){
+    if(income<=prev) break;
+    const taxable=Math.min(income,cap)-prev;
+    njTaxEst+=taxable*rate;
+    prev=cap;
+    if(income<=cap) break;
+  }
+  // SALT used = NJ income tax paid, capped at $10,000
+  const saltAutoFill = Math.min(Math.round(njTaxEst/100)*100, 10000);
+  if(el('saltUsed')) el('saltUsed').value = saltAutoFill;
+
+  // ── ANCHOR benefit auto-fill ──
+  let anchor = 0;
+  if(income <= 150000)      anchor = 1500;
+  else if(income <= 250000) anchor = 1000;
+  else                      anchor = 0;
+  if(el('anchorBenefit')) el('anchorBenefit').value = anchor;
+  // Auto-toggle ANCHOR eligibility off if income > 250K
+  const anchorCb = el('t-anchorEligible');
+  if(anchorCb){
+    anchorCb.checked = (income <= 250000);
+    doToggle('anchorEligible');
+  }
+
+  // ── NJ Cap Gains Rate ── matches NJ bracket
+  if(el('njCapGainsRate')) el('njCapGainsRate').value = njB;
+}
+function doToggle(id){
+  const cb=el('t-'+id);
+  const inp=el(id);
+  if(!inp) return;
+  const fieldEl=inp.closest('.field');
+  if(fieldEl){
+    if(cb&&!cb.checked) fieldEl.classList.add('off');
+    else fieldEl.classList.remove('off');
+  }
+  // Special: toggling abateActive dims all sub-abatement fields
+  if(id==='abateActive'){
+    const allFields = el('abate-all-fields');
+    if(allFields) allFields.style.opacity = (cb&&!cb.checked) ? '0.3' : '1';
+  }
+  calculate();
+}
+
+function fmt(n,dec=0){
+  if(n===null||n===undefined||isNaN(n)) return '—';
+  const a=Math.abs(n),s=n<0?'-':'';
+  if(a>=1e6) return s+'$'+(a/1e6).toFixed(2)+'M';
+  if(a>=1000) return s+'$'+a.toLocaleString('en-US',{maximumFractionDigits:dec});
+  return s+'$'+a.toFixed(dec);
+}
+function fmtK(n){
+  if(n===null||n===undefined||isNaN(n)) return '—';
+  const a=Math.abs(n),s=n<0?'-':'';
+  if(a>=1e6) return s+'$'+(a/1e6).toFixed(1)+'M';
+  if(a>=1000) return s+'$'+(a/1000).toFixed(0)+'K';
+  return s+'$'+a.toFixed(0);
+}
+function mkChart(id,type,datasets,labels){
+  if(CH[id]) CH[id].destroy();
+  const c=el(id);if(!c)return;
+  CH[id]=new Chart(c,{type,data:{labels,datasets},options:{
+    responsive:true,
+    interaction:{mode:'index',intersect:false},
+    plugins:{legend:{display:false},tooltip:{
+      backgroundColor:'#111118',borderColor:'#2a2a3e',borderWidth:1,
+      titleColor:'#94a3b8',bodyColor:'#e2e8f0',
+      callbacks:{label:ctx=>`${ctx.dataset.label}: ${fmtK(ctx.raw)}`}
+    }},
+    scales:{
+      x:{grid:{color:'#1e1e2e'},ticks:{color:'#64748b',font:{family:'DM Mono',size:10}}},
+      y:{grid:{color:'#1e1e2e'},ticks:{color:'#64748b',font:{family:'DM Mono',size:10},callback:val=>fmtK(val)}}
+    }
+  }});
+}
+
+// ── NJ GRADUATED PERCENT FEE (seller, as of Jul 10 2025) ──────────────────
+// IMPORTANT: This is a FLAT rate applied to the ENTIRE sale price (not marginal).
+// $0–$999,999: 0%
+// $1,000,000–$1,999,999: 1% of entire price
+// $2,000,000–$2,499,999: 2% of entire price
+// $2,500,000–$2,999,999: 2.5% of entire price
+// $3,000,000–$3,499,999: 3% of entire price
+// $3,500,000+: 3.5% of entire price
+function njGradFee(salePrice){
+  if(salePrice<1000000) return 0;
+  if(salePrice<2000000) return salePrice*0.01;
+  if(salePrice<2500000) return salePrice*0.02;
+  if(salePrice<3000000) return salePrice*0.025;
+  if(salePrice<3500000) return salePrice*0.03;
+  return salePrice*0.035;
+}
+
+// ── MAIN CALCULATION ─────────────────────────────────────────────────────────
+function calculate(){
+  // ── READ INPUTS ──
+  const purchasePrice   = getRaw('purchasePrice');
+  const downPct         = getRaw('downPct')/100;
+  const mortgageRate    = getRaw('mortgageRate')/100;
+  const pmiRate         = v('pmiRate')/100;
+  const hoaMo           = v('hoa');
+  const hoaIncrease     = v('hoaIncrease')/100;
+  // WNY property tax: ALWAYS use getRaw — these are fundamental rate inputs, never toggleable to 0
+  // (toggling them off would silently zero out all property tax after abatement ends)
+  const genTaxRate      = getRaw('genTaxRate') / 100;  // per dollar of assessed value
+  const assessRatio     = getRaw('assessRatio') / 100; // fraction of market value assessed
+  // Full (non-abated) effective rate on market value = genTaxRate × assessRatio
+  const fullEffectiveRate = genTaxRate * assessRatio;
+  const insuranceYr     = v('insurance');
+  const floodInsYr      = v('floodIns');
+  const maintMoBase     = v('maintenance');
+  const maintInfl       = v('maintInfl')/100;
+  const specialYr       = v('specialAssess');
+  const inflation       = v('inflation')/100;
+
+  // Tax abatement — calendar-year discount-phase model
+  const abateOn          = vs('abateActive') === 'yes';
+  const abateStartYear   = abateOn ? Math.round(getRaw('abateStartYear'))        : 2018;
+  const abateTotalYrs    = abateOn ? Math.max(1, Math.round(v('abateTotalYrs'))) : 0;
+  const abatePurchaseYear= abateOn ? Math.round(getRaw('abatePurchaseYear'))      : 2025;
+  const abateCurrentTax  = abateOn ? v('abateCurrentTax')                        : 0;
+  const abateAnnualIncr  = abateOn ? v('abateAnnualIncrease')/100                : 0;
+  const abatePhaseLen    = abateOn ? Math.max(1, Math.round(v('abatePhaseLen'))) : 5;
+  // Phase % = what fraction of full market tax you pay in each phase (0–100)
+  const abatePhases      = abateOn ? [
+    v('abatePhase1Pct')/100,
+    v('abatePhase2Pct')/100,
+    v('abatePhase3Pct')/100,
+    v('abatePhase4Pct')/100,
+    v('abatePhase5Pct')/100
+  ] : [];
+
+  // Derived abatement timeline
+  const abateYrsElapsed  = Math.max(0, abatePurchaseYear - abateStartYear);
+  const abateYrsRemaining= Math.max(0, abateTotalYrs - abateYrsElapsed);
+  const abateExpiryYear  = abateStartYear + abateTotalYrs;
+
+  // Helper: given year-from-purchase y, what phase are we in (0-indexed)?
+  // Phase = which N-year block of the REMAINING abatement we are in
+  // We need to account for years already elapsed (we may be mid-phase when buying)
+  function getAbatePhasePct(y){
+    if(!abateOn || abateYrsRemaining === 0) return 1.0; // full tax
+    if(y > abateYrsRemaining) return 1.0; // past abatement — full tax
+    // Which year of the TOTAL abatement are we in?
+    const abateYrAbsolute = abateYrsElapsed + y; // e.g. buying 2025 on 2018 abatement: yr1 = absolute yr 8
+    // Which phase bucket does this fall into? (0-indexed)
+    const phaseIdx = Math.min(Math.floor((abateYrAbsolute - 1) / abatePhaseLen), abatePhases.length - 1);
+    return abatePhases[phaseIdx] !== undefined ? abatePhases[phaseIdx] : 1.0;
+  }
+
+  // Buy transaction
+  const closingPct      = v('closingCosts')/100;
+  const buyerAgentPct   = v('buyerAgentPct')/100;
+  // BUYER MANSION TAX = $0 (shifted to seller July 10, 2025)
+  const movingBuy       = v('movingBuy');
+
+  // Sell transaction
+  const sellerAgentPct  = v('sellerAgentPct')/100;
+  const sellerBAconc    = v('sellerBAconc')/100;
+  const rtfPct          = v('rtfPct')/100;
+  const sellerMiscPct   = v('sellerMiscPct')/100;
+  // NJ Graduated Percent Fee is computed per year based on that year's home value (auto)
+
+  // Market
+  const baseAppr        = v('appreciation')/100;
+  const condoDiscount   = v('condoDiscount')/100;
+  const scenario        = vs('marketScenario');
+  const scenAdj         = {base:0,bull:0.02,bear:-0.02,crash:-0.05,flat:-(baseAppr-condoDiscount)}[scenario]||0;
+  const appr            = baseAppr - condoDiscount + scenAdj;
+
+  // Renting
+  const baseRent        = v('monthlyRent') || getRaw('monthlyRent'); // fallback to raw if toggled (rent is always non-zero)
+  const rentIncrease    = v('rentIncrease')/100;
+  const amenityFee      = v('amenityFee');
+  const petFee          = v('petFee');
+  const parkingFee      = v('parkingFee');
+  const addonIncr       = v('addonIncr')/100;
+  const secDepMos       = v('secDeposit');
+  const brokerFeeMos    = v('brokerFee');
+  const movingRent      = v('movingRent');
+  const renterInsYr     = v('renterIns');
+
+  // Tax
+  const fedRate          = (parseFloat(vs('fedBracket'))||0)/100;
+  const njRate           = (parseFloat(vs('njBracket'))||0)/100;
+  const totalMargRate    = fedRate + njRate;  // combined marginal for federal mortgage interest deduction
+  const filingStatus     = vs('filingStatus') || 'married';
+  const stdDed           = filingStatus==='married' ? 29200 : 14600;
+  const doItemize        = vs('doItemize')==='yes';
+  const saltUsed         = v('saltUsed');
+  const doNjPropTaxDed   = vs('njPropTaxDed')==='yes';   // NJ state prop tax deduction on NJ-1040
+  const anchorEligible   = vs('anchorEligible')==='yes';
+  const anchorBase       = v('anchorBenefit');             // annual ANCHOR rebate ($)
+  const anchorInflPct    = v('anchorInflation')/100;
+  // ANCHOR: not available if PILOT/abatement building (homeowner)
+  // We let the user toggle this — already handled above
+  const doCapExcl        = vs('capGainsExcl')==='yes';
+  const fedCapGainsRate  = parseFloat(vs('capGainsRate'))/100;
+  const njCapGainsRate   = (parseFloat(vs('njCapGainsRate'))||0)/100;
+  // NJ taxes cap gains as ordinary income — combined cap gains rate = federal LTCG + NJ ordinary rate
+  const totalCapGainsRate= fedCapGainsRate + njCapGainsRate;
+
+  // Investing
+  const grossReturn     = v('investReturn')/100;
+  const drag            = v('investDrag')/100;
+  const netAnnReturn    = grossReturn - drag;
+  const netMoReturn     = netAnnReturn / 12;
+  const extraSavings    = v('extraSavings');
+
+  // Lifestyle
+  const commuteVal      = v('commuteVal');
+  const lifestylePrem   = v('lifestylePrem');
+
+  // Horizon
+  const maxYears = Math.min(Math.max(Math.round(getRaw('maxYears')),2),30);
+  const sellYear = Math.min(Math.max(Math.round(getRaw('sellYear')),1),maxYears);
+
+  // ── MORTGAGE ──
+  const down         = purchasePrice * downPct;
+  const loanAmt      = purchasePrice - down;
+  const mRate        = mortgageRate / 12; // monthly rate
+  const N            = 360; // 30-year fixed, 360 payments
+
+  // Standard annuity payment formula: PMT = PV × [r(1+r)^n] / [(1+r)^n − 1]
+  const pandi = mRate > 0
+    ? loanAmt * (mRate * Math.pow(1+mRate, N)) / (Math.pow(1+mRate, N) - 1)
+    : loanAmt / N;
+
+  // ── BUY UPFRONT ──
+  const closingCash   = purchasePrice * closingPct;
+  const buyAgentCash  = purchasePrice * buyerAgentPct;
+  // No mansion tax for buyer (law change Jul 2025)
+  const totalBuyUp    = down + closingCash + buyAgentCash + movingBuy;
+
+  // ── RENT UPFRONT ──
+  const secDepCash    = baseRent * secDepMos;   // refundable at end
+  const brokerCash    = baseRent * brokerFeeMos; // non-refundable
+  const totalRentUp   = secDepCash + brokerCash + movingRent;
+
+  // ── RENTER'S INITIAL INVESTMENT ──
+  // Renter invests whatever cash they don't spend at move-in vs. the buyer.
+  // Security deposit is cash out at time 0 but comes back at end → included in upfront cost
+  // so it reduces initial investable amount (correct: renter actually has less to invest at start
+  // because they also paid the deposit)
+  const initRentInvest = Math.max(0, totalBuyUp - totalRentUp);
+
+  // ── STATE VARIABLES ──
+  let loanBal      = loanAmt;
+  let homeVal      = purchasePrice;
+  let curHoaMo     = hoaMo;
+  let curMaintMo   = maintMoBase;
+  let curRent      = baseRent;
+  let curAddons    = amenityFee + petFee + parkingFee;
+  let rentPortfolio= initRentInvest;
+  let cumulTaxSav  = 0;
+  let cumulRentOut = totalRentUp;
+  let cumulBuyGross= totalBuyUp;
+  let breakEvenYr  = null;
+  const rows       = [];
+
+  for(let y=1; y<=maxYears; y++){
+
+    // ── APPRECIATION ──
+    homeVal = homeVal * (1 + appr);
+
+    // ── AMORTIZATION — 12 monthly payments ──
+    // Each month: interest = balance × monthlyRate; principal = payment − interest
+    let yInt=0, yPrin=0;
+    for(let m=0; m<12; m++){
+      const iAmt = loanBal * mRate;
+      const pAmt = Math.min(pandi - iAmt, loanBal); // guard: last payment may be smaller
+      yInt  += iAmt;
+      yPrin += pAmt;
+      loanBal = Math.max(0, loanBal - pAmt);
+    }
+    // Sanity: yInt + yPrin should equal pandi×12 (except possibly final year when balance = 0)
+
+    // ── PMI ──
+    // NJ/standard: PMI required when loan balance > 80% of ORIGINAL purchase price
+    // (lenders use original value, not current appraised value, for automatic cancellation)
+    const ltvOrig  = loanBal / purchasePrice;
+    const pmiAnn   = (ltvOrig > 0.80) ? loanBal * pmiRate : 0;
+
+    // ── PROPERTY TAX (with optional discount-phase abatement) ──
+    // Full (non-abated) tax: market value × assessRatio × genTaxRate — grows every year with appreciation
+    const assessedVal   = homeVal * assessRatio;
+    const fullTaxAnn    = assessedVal * genTaxRate;
+
+    let propTaxAnn;
+    let abateSavingYr = 0;
+
+    if(!abateOn || abateYrsRemaining === 0 || y > abateYrsRemaining){
+      // No abatement, expired before purchase, or past remaining term — full market tax
+      propTaxAnn = fullTaxAnn;
+
+    } else {
+      // ── Within abatement ──
+      // The abatement is a DISCOUNT off full market tax.
+      // The discount amount is determined by which phase we're in.
+      // Your bill ALSO grows every year by abateAnnualIncr (compounded from your Year-1 anchor).
+      // We use whichever method gives the more accurate result:
+      //   - The phase % applied to full tax (tracks market value correctly)
+      //   - The compounded anchor (tracks what your agreement literally says)
+      // We blend: use phase pct × fullTaxAnn, but floor at the compounded anchor
+      // so the model never shows less than what you actually owe per agreement.
+      const phasePct     = getAbatePhasePct(y);                              // e.g. 0.20 = pay 20% of full
+      const phaseTax     = fullTaxAnn * phasePct;                            // market-value based
+      const anchorTax    = abateCurrentTax * Math.pow(1 + abateAnnualIncr, y - 1); // agreement-based
+      // Use the higher of the two — conservative; agreement minimum always met
+      propTaxAnn    = Math.max(phaseTax, anchorTax);
+      abateSavingYr = Math.max(0, fullTaxAnn - propTaxAnn);
+    }
+
+    const isInAbatement = abateOn && abateYrsRemaining > 0 && y <= abateYrsRemaining;
+
+    // ── TAX SAVINGS — MORTGAGE INTEREST DEDUCTION (Federal + NJ via itemizing) ──
+    // Federal + NJ: deductible if you itemize AND itemized > standard deduction
+    // SALT cap: property taxes deductible only up to $10K total (federal), minus other SALT used
+    const saltAvail    = Math.max(0, 10000 - saltUsed);
+    const saltPropTax  = Math.min(propTaxAnn, saltAvail); // property tax portion within federal SALT cap
+    // Itemized deductions = mortgage interest + capped property tax
+    const itemDeds     = yInt + saltPropTax;
+    let taxSavYr = 0;
+    if(doItemize){
+      // Only the amount ABOVE the standard deduction yields federal+NJ benefit
+      const margBenefit = Math.max(0, itemDeds - stdDed);
+      taxSavYr = margBenefit * totalMargRate;
+    }
+
+    // ── NJ STATE PROPERTY TAX DEDUCTION (on NJ-1040, separate from federal SALT) ──
+    // NJ allows homeowners to deduct actual property taxes paid, up to $15,000, on NJ return
+    // This reduces NJ taxable income → saves at your NJ marginal rate
+    // Note: this is SEPARATE from the federal SALT cap — it's a NJ state benefit
+    let njPropTaxSavYr = 0;
+    if(doNjPropTaxDed){
+      const njDeductiblePropTax = Math.min(propTaxAnn, 15000);
+      njPropTaxSavYr = njDeductiblePropTax * njRate;
+    }
+
+    // ── NJ ANCHOR REBATE ──
+    // Direct annual cash rebate — reduces effective cost of ownership
+    // Grows by anchorInflPct each year (typically 0 historically)
+    const anchorYr = (anchorEligible && !isInAbatement)
+      ? anchorBase * Math.pow(1 + anchorInflPct, y - 1)
+      : 0;
+    // Note: ANCHOR is NOT available if building is under PILOT (abatement) per NJ.gov
+
+    // Total annual tax benefit = mortgage interest deduction + NJ prop tax deduction + ANCHOR
+    const totalTaxBenefitYr = taxSavYr + njPropTaxSavYr + anchorYr;
+    cumulTaxSav += totalTaxBenefitYr;
+
+    // ── HOA ──
+    const hoaAnn = curHoaMo * 12;
+    curHoaMo     = curHoaMo * (1 + hoaIncrease); // compound for next year
+
+    // ── MAINTENANCE ──
+    const maintAnn = curMaintMo * 12;
+    curMaintMo     = curMaintMo * (1 + maintInfl);
+
+    // ── INSURANCE + SPECIAL ASSESSMENT ── (inflate by general inflation)
+    const insAnn  = (insuranceYr + floodInsYr) * Math.pow(1+inflation, y-1);
+    const specAnn = specialYr * Math.pow(1+inflation, y-1);
+
+    // ── BUY ANNUAL GROSS CASH OUTFLOW ──
+    // All dollars leaving buyer's pocket this year (before any tax benefit)
+    const buyGrossAnn = (yInt + yPrin) + hoaAnn + propTaxAnn + insAnn + maintAnn + pmiAnn + specAnn;
+    // After-tax effective: what it truly costs after ALL write-offs and rebates
+    const buyEffAnn   = buyGrossAnn - totalTaxBenefitYr;
+    cumulBuyGross    += buyGrossAnn;
+
+    // ── SELLING COSTS AT THIS YEAR'S HOME VALUE ──
+    // These are what you'd pay if you sold at year Y
+    const gradFeeY     = njGradFee(homeVal);          // NJ Graduated % Fee (SELLER pays, law 2025)
+    const sellAgentAmt = homeVal * sellerAgentPct;     // seller's listing agent
+    const sellBAamt    = homeVal * sellerBAconc;       // buyer agent concession
+    const rtfAmt       = homeVal * rtfPct;             // NJ Realty Transfer Fee
+    const sellMiscAmt  = homeVal * sellerMiscPct;      // misc closing
+    const totalSellCosts = gradFeeY + sellAgentAmt + sellBAamt + rtfAmt + sellMiscAmt;
+
+    // ── EQUITY ──
+    const grossEquity = homeVal - loanBal;
+    const netEquity   = grossEquity - totalSellCosts;
+
+    // ── CAPITAL GAINS TAX ──
+    // Federal: LTCG rate (preferential) on gain above exclusion
+    // NJ: taxes capital gains as ORDINARY income at NJ marginal bracket (no preferential rate)
+    // Both NJ and federal honor the $250K/$500K primary residence exclusion
+    const gain = homeVal - purchasePrice;
+    let cgTax = 0;
+    if(gain > 0){
+      const excl = (doCapExcl && y >= 2) ? (filingStatus==='married' ? 500000 : 250000) : 0;
+      const taxableGain = Math.max(0, gain - excl);
+      // Federal at LTCG rate + NJ at ordinary income rate
+      cgTax = taxableGain * totalCapGainsRate;
+    }
+
+    // ── LIFESTYLE VALUE (cumulative) ──
+    const lifetimeVal = (commuteVal + lifestylePrem) * 12 * y;
+
+    // ── BUY NET WEALTH (if sold at year Y) ──
+    // = net sale proceeds − cap gains tax + cumulative tax savings + lifestyle value
+    const buyNetWealth = netEquity - cgTax + cumulTaxSav + lifetimeVal;
+
+    // ── RENT SCENARIO ──
+    const rentBaseAnn  = curRent * 12;
+    const addonsAnn    = curAddons * 12;
+    const rInsAnn      = renterInsYr * Math.pow(1+inflation, y-1);
+    const rentTotalAnn = rentBaseAnn + addonsAnn + rInsAnn;
+    cumulRentOut      += rentTotalAnn;
+    // Monthly display values
+    const rentMoBase   = curRent;
+    const rentMoAddons = curAddons;
+    const rentMoTotal  = curRent + curAddons + rInsAnn/12;
+    // Advance for next year
+    curRent   = curRent   * (1 + rentIncrease);
+    curAddons = curAddons * (1 + addonIncr);
+
+    // ── RENTER INVESTMENT PORTFOLIO ──
+    // Monthly amount invested = (buy effective monthly) − (rent monthly) + extra savings
+    // Positive: buy costs more → renter invests the difference
+    // Negative: rent costs more → portfolio shrinks by that amount (economically correct)
+    const buyEffMo   = buyEffAnn / 12;
+    const rentMo     = rentTotalAnn / 12;
+    const moDiff     = buyEffMo - rentMo;       // + = buy costs more
+    const moToInvest = moDiff + extraSavings;   // total monthly portfolio contribution
+
+    // Compound monthly for 12 months with uniform contributions:
+    // FV = PV × (1+r)^12 + PMT × [(1+r)^12 − 1] / r
+    if(netMoReturn > 0){
+      const g = Math.pow(1 + netMoReturn, 12);
+      rentPortfolio = rentPortfolio * g + moToInvest * ((g-1) / netMoReturn);
+    } else {
+      rentPortfolio = rentPortfolio + moToInvest * 12;
+    }
+    // Note: no floor. A negative portfolio means renter is spending from savings — valid.
+
+    // ── RENT NET WEALTH ──
+    // At key sell year: add back the security deposit (landlord refunds it)
+    const rentNetWealth = rentPortfolio + (y === sellYear ? secDepCash : 0);
+
+    const delta = buyNetWealth - rentNetWealth;
+    if(!breakEvenYr && delta > 0) breakEvenYr = y;
+
+    rows.push({
+      y, homeVal, loanBal, grossEquity, netEquity,
+      yInt, yPrin, pmiAnn, hoaAnn, propTaxAnn, fullTaxAnn, abateSavingYr, isInAbatement,
+      insAnn, maintAnn, specAnn,
+      taxSavYr, njPropTaxSavYr, anchorYr, totalTaxBenefitYr, cumulTaxSav,
+      buyGrossAnn, buyEffAnn,
+      buyMonthlyAllin: buyGrossAnn/12,
+      buyNetWealth,
+      rentMoBase, rentMoAddons, rentMoTotal, cumulRentOut,
+      rentPortfolio, rentNetWealth,
+      cgTax, gradFeeY, sellAgentAmt, sellBAamt, rtfAmt, sellMiscAmt, totalSellCosts,
+      cumulBuyGross, delta
+    });
+  }
+
+  // ── UPDATE VERDICT ──
+  const sd    = rows[sellYear-1];
+  const isWin = sd.delta > 0;
+  const sNames= {base:'Base Case',bull:'Bull (+2%)',bear:'Bear (−2%)',crash:'Crash (−5%)',flat:'Flat'};
+  el('verdict').className = 'verdict '+(isWin?'bw':'rw');
+  el('vt').textContent    = isWin ? 'BUYING WINS' : 'RENTING WINS';
+  el('vn').textContent    = fmtK(Math.abs(sd.delta));
+  el('vd').textContent    = `Year ${sellYear}: ${isWin?'Buying':'Renting'} leads by ${fmtK(Math.abs(sd.delta))} · `
+    +`Break-even: ${breakEvenYr?'Yr '+breakEvenYr:'None in '+maxYears+' yrs'} · `
+    +`${sNames[scenario]} · Appr: ${(appr*100).toFixed(2)}%/yr · `
+    +`Eff. prop tax rate: ${((genTaxRate*assessRatio)*100).toFixed(2)}%`;
+  el('sc-lbl').textContent = sNames[scenario];
+
+  // ── METRICS ──
+  const r1 = rows[0];
+  el('m-down').textContent    = fmtK(down);
+  el('m-upfront').textContent = fmtK(totalBuyUp);
+  el('m-pandi').textContent   = fmt(pandi);
+  el('m-buytotal').textContent= fmt(r1.buyMonthlyAllin);
+  el('m-rentyr1').textContent = fmt(r1.rentMoTotal);
+  const moDiff1 = r1.buyMonthlyAllin - r1.rentMoTotal;
+  el('m-modiff').textContent  = (moDiff1>=0?'+':'')+fmt(moDiff1);
+  el('m-breakeven').textContent=breakEvenYr?`Year ${breakEvenYr}`:'N/A';
+  el('m-homeval').textContent = fmtK(sd.homeVal);
+  el('m-grosseq').textContent = fmtK(sd.grossEquity);
+  el('m-equity').textContent  = fmtK(sd.netEquity);
+  el('m-sellfees').textContent= fmtK(sd.totalSellCosts);
+  el('m-taxsave').textContent = fmtK(sd.cumulTaxSav); // all three benefits combined
+  el('m-anchor').textContent  = fmtK(rows.slice(0,sellYear).reduce((a,r)=>a+r.anchorYr,0));
+  el('m-njtaxded').textContent= fmtK(rows.slice(0,sellYear).reduce((a,r)=>a+r.njPropTaxSavYr,0));
+  el('m-cgtax').textContent   = fmtK(sd.cgTax);
+  el('m-port').textContent    = fmtK(sd.rentPortfolio);
+  el('m-buyw').textContent    = fmtK(sd.buyNetWealth);
+  el('m-rentw').textContent   = fmtK(sd.rentNetWealth);
+  const prr = baseRent > 0 ? purchasePrice/(baseRent*12) : 0;
+  el('m-prr').textContent     = prr.toFixed(1)+'x';
+  el('m-proptax').textContent = abateOn && r1.abateSavingYr > 0
+    ? fmtK(r1.propTaxAnn)+'/yr (abated; full='+fmtK(r1.fullTaxAnn)+')'
+    : fmtK(r1.propTaxAnn)+'/yr';
+
+  // ── CHARTS ──
+  const labels = rows.map(r=>`Yr ${r.y}`);
+  mkChart('wealthChart','line',[
+    {label:'BUY',data:rows.map(r=>r.buyNetWealth),borderColor:'#4ade80',backgroundColor:'rgba(74,222,128,.06)',tension:.3,fill:true,pointRadius:2,pointHoverRadius:5},
+    {label:'RENT',data:rows.map(r=>r.rentNetWealth),borderColor:'#fb923c',backgroundColor:'rgba(251,146,60,.06)',tension:.3,fill:true,pointRadius:2,pointHoverRadius:5}
+  ],labels);
+  mkChart('cashChart','line',[
+    {label:'BUY/mo',data:rows.map(r=>r.buyMonthlyAllin),borderColor:'#4ade80',tension:.3,pointRadius:2,pointHoverRadius:5},
+    {label:'RENT/mo',data:rows.map(r=>r.rentMoTotal),borderColor:'#fb923c',tension:.3,pointRadius:2,pointHoverRadius:5}
+  ],labels);
+  mkChart('equityChart','line',[
+    {label:'Home Value',data:rows.map(r=>r.homeVal),borderColor:'#818cf8',fill:false,tension:.3,pointRadius:2},
+    {label:'Gross Equity',data:rows.map(r=>r.grossEquity),borderColor:'#4ade80',backgroundColor:'rgba(74,222,128,.08)',fill:true,tension:.3,pointRadius:2},
+    {label:'Loan Balance',data:rows.map(r=>r.loanBal),borderColor:'#374151',backgroundColor:'rgba(55,65,81,.25)',fill:true,tension:.3,pointRadius:2}
+  ],labels);
+  mkChart('cumulChart','line',[
+    {label:'Cumul. Buy Cash',data:rows.map(r=>r.cumulBuyGross),borderColor:'#4ade80',fill:false,tension:.3,pointRadius:2},
+    {label:'Cumul. Rent Cash',data:rows.map(r=>r.cumulRentOut),borderColor:'#fb923c',fill:false,tension:.3,pointRadius:2}
+  ],labels);
+
+  // ── TABLE ──
+  const tbody = el('ytbody');
+  tbody.innerHTML = '';
+  rows.forEach(r=>{
+    const tr = document.createElement('tr');
+    if(r.y===sellYear) tr.classList.add('hl');
+    const win = r.delta>0;
+    tr.innerHTML=`
+      <td>${r.y===sellYear?'★ ':''}Yr ${r.y}${r.isInAbatement?' 🏷':''}${r.abateSavingYr>0&&!r.isInAbatement?' ↑':''}</td>
+      <td>${fmtK(r.homeVal)}</td><td>${fmtK(r.loanBal)}</td><td>${fmtK(r.grossEquity)}</td><td>${fmtK(r.netEquity)}</td>
+      <td>${fmtK(r.yInt)}</td>
+      <td class="${r.isInAbatement?'pos':''}">${fmtK(r.propTaxAnn)}</td>
+      <td style="color:var(--dim)">${fmtK(r.fullTaxAnn)}</td>
+      <td class="${r.abateSavingYr>0?'pos':''}">${r.abateSavingYr>0?'+'+fmtK(r.abateSavingYr):'—'}</td>
+      <td class="pos">${fmtK(r.taxSavYr)}</td>
+      <td>${fmt(r.buyMonthlyAllin)}</td>
+      <td class="${r.buyNetWealth>=0?'pos':'neg'}">${fmtK(r.buyNetWealth)}</td>
+      <td>${fmt(r.rentMoBase)}</td><td>${fmt(r.rentMoAddons)}</td><td>${fmt(r.rentMoTotal)}</td>
+      <td>${fmtK(r.cumulRentOut)}</td>
+      <td>${fmtK(r.rentPortfolio)}</td>
+      <td class="${r.rentNetWealth>=0?'pos':'neg'}">${fmtK(r.rentNetWealth)}</td>
+      <td class="${win?'pos win':'neg win'}">${win?'+':''}${fmtK(r.delta)}</td>
+    `;
+    tbody.appendChild(tr);
+  });
+
+  // ── BREAKDOWN ──
+  const totalHOA        = rows.slice(0,sellYear).reduce((a,r)=>a+r.hoaAnn,0);
+  const totalPTax       = rows.slice(0,sellYear).reduce((a,r)=>a+r.propTaxAnn,0);
+  const totalFullTax    = rows.slice(0,sellYear).reduce((a,r)=>a+r.fullTaxAnn,0);
+  const totalAbateSaving= rows.slice(0,sellYear).reduce((a,r)=>a+r.abateSavingYr,0);
+  const abateYrsInPeriod= rows.slice(0,sellYear).filter(r=>r.isInAbatement).length;
+  const totalIns        = rows.slice(0,sellYear).reduce((a,r)=>a+r.insAnn,0);
+  const totalMaint      = rows.slice(0,sellYear).reduce((a,r)=>a+r.maintAnn,0);
+  const totalSpec       = rows.slice(0,sellYear).reduce((a,r)=>a+r.specAnn,0);
+  const totalPMI        = rows.slice(0,sellYear).reduce((a,r)=>a+r.pmiAnn,0);
+  const totalPandI      = rows.slice(0,sellYear).reduce((a,r)=>a+(r.yInt+r.yPrin),0);
+  const totalInterest   = rows.slice(0,sellYear).reduce((a,r)=>a+r.yInt,0);
+  const totalPrincipal  = rows.slice(0,sellYear).reduce((a,r)=>a+r.yPrin,0);
+  const grossBuyTotal   = totalBuyUp + rows.slice(0,sellYear).reduce((a,r)=>a+r.buyGrossAnn,0);
+  const rentBaseTotal   = rows.slice(0,sellYear).reduce((a,r,i)=>a+(baseRent*Math.pow(1+rentIncrease,i)*12),0);
+  const rentAddonTotal  = rows.slice(0,sellYear).reduce((a,r,i)=>a+((amenityFee+petFee+parkingFee)*Math.pow(1+addonIncr,i)*12),0);
+  const rentInsTotal    = rows.slice(0,sellYear).reduce((a,r)=>a+(renterInsYr*Math.pow(1+inflation,r.y-1)),0);
+  const avgMoContrib    = rows.slice(0,sellYear).reduce((a,r)=>a+((r.buyEffAnn/12)-r.rentMoTotal),0)/sellYear;
+  const gradFeeLabel    = sd.gradFeeY>0 ? `NJ Graduated % Fee (seller, ${sd.homeVal>=2000000?'2%':sd.homeVal>=1000000?'1%':'0%'})` : 'NJ Graduated % Fee (N/A — sale price <$1M)';
+
+  // Abatement summary box (shown only if abatement is on)
+  const abateSummaryHtml = abateOn ? `
+    <div style="background:rgba(129,140,248,.06);border:1px solid rgba(129,140,248,.2);border-radius:2px;padding:14px 18px;margin-bottom:22px">
+      <div style="font-family:'Syne',sans-serif;font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:10px">
+        🏷 Tax Abatement Summary — Years 1–${sellYear}
+      </div>
+      <table style="width:100%;font-size:11px;border-collapse:collapse">
+        <tr><td style="color:var(--dim);padding:3px 0">Abatement started</td><td style="text-align:right;color:var(--text)">${abateStartYear} (${abateYrsElapsed} yrs elapsed before purchase)</td></tr>
+        <tr><td style="color:var(--dim);padding:3px 0">Total abatement term</td><td style="text-align:right;color:var(--text)">${abateTotalYrs} years → expires ${abateExpiryYear}</td></tr>
+        <tr><td style="color:var(--dim);padding:3px 0">Remaining when you buy (${abatePurchaseYear})</td><td style="text-align:right;color:${abateYrsRemaining>0?'var(--buy)':'var(--danger)'}">${abateYrsRemaining} year${abateYrsRemaining!==1?'s':''} remaining${abateYrsRemaining>0?' — expires '+abateExpiryYear:''}</td></tr>
+        <tr><td style="color:var(--dim);padding:3px 0">Abated years within your ${sellYear}-yr analysis</td><td style="text-align:right;color:var(--accent)">${abateYrsInPeriod} of ${sellYear}</td></tr>
+        <tr><td style="color:var(--dim);padding:3px 0">Tax you pay in Year 1</td><td style="text-align:right;color:var(--buy)">${fmtK(rows[0].propTaxAnn)} &nbsp;<span style="color:var(--dim);font-size:9px">(full mkt would be ${fmtK(rows[0].fullTaxAnn)})</span></td></tr>
+        <tr><td style="color:var(--dim);padding:3px 0">Annual increase during abatement</td><td style="text-align:right;color:var(--text)">${(abateAnnualIncr*100).toFixed(1)}%/yr</td></tr>
+        <tr><td style="color:var(--dim);padding:3px 0">Actual property tax paid (${sellYear} yrs total)</td><td style="text-align:right;color:var(--buy)">${fmtK(totalPTax)}</td></tr>
+        <tr><td style="color:var(--dim);padding:3px 0">Without abatement would have paid</td><td style="text-align:right;color:var(--danger)">${fmtK(totalFullTax)}</td></tr>
+        <tr style="border-top:1px solid var(--border)"><td style="padding:5px 0;color:var(--text)"><strong>Total abatement tax savings</strong></td><td style="text-align:right;color:var(--buy);font-family:'DM Serif Display',serif;font-size:1.1rem">+${fmtK(totalAbateSaving)}</td></tr>
+        <tr><td colspan="2" style="padding:6px 0;font-size:9px;color:#3a3a5a;font-style:italic">⚠ Verify abatement terms with your real estate attorney before purchase. The annual increase rate and expiry year are confirmed in your building's PILOT agreement.</td></tr>
+      </table>
+    </div>` : '';
+
+
+  el('breakdown').innerHTML=`
+  ${abateSummaryHtml}
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:28px">
+    <div>
+      <div style="font-family:'Syne',sans-serif;font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--buy);margin-bottom:12px">BUY SIDE — Year ${sellYear} Summary</div>
+      <table style="width:100%;font-size:11px;border-collapse:collapse">
+        <tr style="border-bottom:1px solid var(--b2)"><td colspan="2" style="padding:4px 0;color:var(--accent);font-family:'Syne',sans-serif;font-size:9px;letter-spacing:.08em;text-transform:uppercase">PURCHASE (ONE-TIME)</td></tr>
+        <tr><td style="color:var(--dim);padding:3px 0">Down Payment (${(downPct*100).toFixed(0)}%)</td><td style="text-align:right">${fmtK(down)}</td></tr>
+        <tr><td style="color:var(--dim);padding:3px 0">Buyer Closing Costs (${(closingPct*100).toFixed(1)}%)</td><td style="text-align:right">${fmtK(closingCash)}</td></tr>
+        <tr><td style="color:var(--dim);padding:3px 0">Buyer Agent Commission (${(buyerAgentPct*100).toFixed(1)}%)</td><td style="text-align:right;color:var(--danger)">${fmtK(buyAgentCash)}</td></tr>
+        <tr><td style="color:var(--dim);padding:3px 0">NJ Mansion Tax (buyer)</td><td style="text-align:right;color:var(--buy)">$0 — law changed Jul 2025</td></tr>
+        <tr><td style="color:var(--dim);padding:3px 0">Moving Costs</td><td style="text-align:right">${fmtK(movingBuy)}</td></tr>
+        <tr style="border-top:1px solid var(--border)"><td style="padding:5px 0"><strong>Total Buy Upfront</strong></td><td style="text-align:right;color:var(--accent)">${fmtK(totalBuyUp)}</td></tr>
+        <tr style="border-bottom:1px solid var(--b2)"><td colspan="2" style="padding:8px 0 4px;color:var(--accent);font-family:'Syne',sans-serif;font-size:9px;letter-spacing:.08em;text-transform:uppercase">ONGOING (${sellYear} YRS)</td></tr>
+        <tr><td style="color:var(--dim);padding:3px 0">Mortgage P&amp;I (total paid)</td><td style="text-align:right">${fmtK(totalPandI)}</td></tr>
+        <tr><td style="color:var(--dim);padding:2px 0;font-size:10px;padding-left:12px">↳ Interest paid</td><td style="text-align:right;font-size:10px;color:var(--danger)">${fmtK(totalInterest)}</td></tr>
+        <tr><td style="color:var(--dim);padding:2px 0;font-size:10px;padding-left:12px">↳ Principal paid (equity building)</td><td style="text-align:right;font-size:10px;color:var(--buy)">${fmtK(totalPrincipal)}</td></tr>
+        <tr><td style="color:var(--dim);padding:3px 0">HOA Fees Total</td><td style="text-align:right">${fmtK(totalHOA)}</td></tr>
+        <tr>
+          <td style="color:var(--dim);padding:3px 0">Property Taxes Paid (actual)${abateOn&&totalAbateSaving>0?'<br><span style="font-size:9px;color:var(--accent)">🏷 Includes abatement savings of '+fmtK(totalAbateSaving)+'</span>':''}
+          <br><span style="font-size:9px">WNY full eff. rate: ${(fullEffectiveRate*100).toFixed(2)}%/yr of market val.</span></td>
+          <td style="text-align:right;color:var(--buy)">${fmtK(totalPTax)}</td>
+        </tr>
+        ${abateOn&&totalAbateSaving>0?`<tr><td style="color:var(--dim);padding:2px 0;font-size:10px;padding-left:12px">↳ Without abatement would have been</td><td style="text-align:right;font-size:10px;color:var(--danger)">${fmtK(totalFullTax)}</td></tr>
+        <tr><td style="color:var(--buy);padding:2px 0;font-size:10px;padding-left:12px">↳ Abatement saving</td><td style="text-align:right;font-size:10px;color:var(--buy)">+${fmtK(totalAbateSaving)}</td></tr>`:''}
+        <tr><td style="color:var(--dim);padding:3px 0">Insurance (HO-6 + Flood) Total</td><td style="text-align:right">${fmtK(totalIns)}</td></tr>
+        <tr><td style="color:var(--dim);padding:3px 0">Maintenance Total</td><td style="text-align:right">${fmtK(totalMaint)}</td></tr>
+        <tr><td style="color:var(--dim);padding:3px 0">Special Assessments Total</td><td style="text-align:right">${fmtK(totalSpec)}</td></tr>
+        <tr><td style="color:var(--dim);padding:3px 0">PMI Total</td><td style="text-align:right">${fmtK(totalPMI)}</td></tr>
+        <tr><td style="color:var(--buy);padding:3px 0">− Mortgage Interest Tax Savings (fed+NJ)</td><td style="text-align:right;color:var(--buy)">−${fmtK(rows.slice(0,sellYear).reduce((a,r)=>a+r.taxSavYr,0))}</td></tr>
+        <tr><td style="color:var(--buy);padding:3px 0">− NJ Prop Tax Deduction (NJ-1040)</td><td style="text-align:right;color:var(--buy)">−${fmtK(rows.slice(0,sellYear).reduce((a,r)=>a+r.njPropTaxSavYr,0))}</td></tr>
+        <tr><td style="color:var(--buy);padding:3px 0">− NJ ANCHOR Rebate (annual cash)</td><td style="text-align:right;color:var(--buy)">−${fmtK(rows.slice(0,sellYear).reduce((a,r)=>a+r.anchorYr,0))}</td></tr>
+        <tr style="border-top:1px solid var(--border)"><td style="padding:4px 0"><strong>Gross Cash Outflow (before tax sav.)</strong></td><td style="text-align:right;color:var(--accent)">${fmtK(grossBuyTotal)}</td></tr>
+        <tr style="border-bottom:1px solid var(--b2)"><td colspan="2" style="padding:8px 0 4px;color:var(--accent);font-family:'Syne',sans-serif;font-size:9px;letter-spacing:.08em;text-transform:uppercase">SALE AT YEAR ${sellYear}</td></tr>
+        <tr><td style="color:var(--dim);padding:3px 0">Home Value @ Sale</td><td style="text-align:right">${fmtK(sd.homeVal)}</td></tr>
+        <tr><td style="color:var(--dim);padding:3px 0">− Remaining Loan Balance</td><td style="text-align:right;color:var(--danger)">−${fmtK(sd.loanBal)}</td></tr>
+        <tr><td style="color:var(--dim);padding:2px 0;font-size:10px;padding-left:12px">= Gross Equity</td><td style="text-align:right;font-size:10px">${fmtK(sd.grossEquity)}</td></tr>
+        <tr><td style="color:var(--dim);padding:3px 0">− Seller Agent (${(sellerAgentPct*100).toFixed(1)}%)</td><td style="text-align:right;color:var(--danger)">−${fmtK(sd.sellAgentAmt)}</td></tr>
+        <tr><td style="color:var(--dim);padding:3px 0">− Buyer Agent Concession (${(sellerBAconc*100).toFixed(1)}%)</td><td style="text-align:right;color:var(--danger)">−${fmtK(sd.sellBAamt)}</td></tr>
+        <tr><td style="color:var(--dim);padding:3px 0">− NJ Realty Transfer Fee (${(rtfPct*100).toFixed(1)}%)</td><td style="text-align:right;color:var(--danger)">−${fmtK(sd.rtfAmt)}</td></tr>
+        <tr><td style="color:var(--dim);padding:3px 0">− ${gradFeeLabel}</td><td style="text-align:right;color:var(--danger)">−${fmtK(sd.gradFeeY)}</td></tr>
+        <tr><td style="color:var(--dim);padding:3px 0">− Seller Misc. Closing (${(sellerMiscPct*100).toFixed(1)}%)</td><td style="text-align:right;color:var(--danger)">−${fmtK(sd.sellMiscAmt)}</td></tr>
+        <tr><td style="color:var(--dim);padding:2px 0;font-size:10px;padding-left:12px">= Net Equity after selling costs</td><td style="text-align:right;color:var(--buy);font-size:10px">${fmtK(sd.netEquity)}</td></tr>
+        <tr><td style="color:var(--danger);padding:3px 0">− Capital Gains Tax — Federal LTCG (${(fedCapGainsRate*100).toFixed(0)}%)${doCapExcl&&sellYear>=2?' excl. applied':''}</td><td style="text-align:right;color:var(--danger)">−${fmtK(sd.cgTax * (totalCapGainsRate>0 ? fedCapGainsRate/totalCapGainsRate : 0))}</td></tr>
+        <tr><td style="color:var(--danger);padding:3px 0">− Capital Gains Tax — NJ ordinary (${(njCapGainsRate*100).toFixed(2)}%)</td><td style="text-align:right;color:var(--danger)">−${fmtK(sd.cgTax * (totalCapGainsRate>0 ? njCapGainsRate/totalCapGainsRate : 0))}</td></tr>
+        <tr><td style="color:var(--buy);padding:3px 0">+ Mortgage Interest Tax Savings</td><td style="text-align:right;color:var(--buy)">+${fmtK(rows.slice(0,sellYear).reduce((a,r)=>a+r.taxSavYr,0))}</td></tr>
+        <tr><td style="color:var(--buy);padding:3px 0">+ NJ Property Tax Deduction (NJ-1040)</td><td style="text-align:right;color:var(--buy)">+${fmtK(rows.slice(0,sellYear).reduce((a,r)=>a+r.njPropTaxSavYr,0))}</td></tr>
+        <tr><td style="color:var(--buy);padding:3px 0">+ NJ ANCHOR Rebate (cash)</td><td style="text-align:right;color:var(--buy)">+${fmtK(rows.slice(0,sellYear).reduce((a,r)=>a+r.anchorYr,0))}</td></tr>
+        <tr><td style="color:var(--dim);padding:3px 0">+ Lifestyle / Commute Value</td><td style="text-align:right;color:var(--buy)">+${fmtK((commuteVal+lifestylePrem)*12*sellYear)}</td></tr>
+        <tr style="border-top:1px solid var(--border)"><td style="padding:6px 0"><strong>BUY NET WEALTH</strong></td><td style="text-align:right;color:var(--buy);font-family:'DM Serif Display',serif;font-size:1.2rem">${fmtK(sd.buyNetWealth)}</td></tr>
+      </table>
+    </div>
+    <div>
+      <div style="font-family:'Syne',sans-serif;font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--rent);margin-bottom:12px">RENT SIDE — Year ${sellYear} Summary</div>
+      <table style="width:100%;font-size:11px;border-collapse:collapse">
+        <tr style="border-bottom:1px solid var(--b2)"><td colspan="2" style="padding:4px 0;color:var(--accent);font-family:'Syne',sans-serif;font-size:9px;letter-spacing:.08em;text-transform:uppercase">MOVE-IN (ONE-TIME)</td></tr>
+        <tr><td style="color:var(--dim);padding:3px 0">Security Deposit (refundable)</td><td style="text-align:right">${fmtK(secDepCash)}</td></tr>
+        <tr><td style="color:var(--dim);padding:3px 0">Broker Fee (non-refundable)</td><td style="text-align:right;color:var(--danger)">${fmtK(brokerCash)}</td></tr>
+        <tr><td style="color:var(--dim);padding:3px 0">Moving Costs</td><td style="text-align:right">${fmtK(movingRent)}</td></tr>
+        <tr style="border-top:1px solid var(--border)"><td style="padding:5px 0"><strong>Total Rent Upfront</strong></td><td style="text-align:right;color:var(--accent)">${fmtK(totalRentUp)}</td></tr>
+        <tr style="border-bottom:1px solid var(--b2)"><td colspan="2" style="padding:8px 0 4px;color:var(--accent);font-family:'Syne',sans-serif;font-size:9px;letter-spacing:.08em;text-transform:uppercase">ONGOING (${sellYear} YRS)</td></tr>
+        <tr><td style="color:var(--dim);padding:3px 0">Base Rent</td><td style="text-align:right;color:var(--danger)">${fmtK(rentBaseTotal)}</td></tr>
+        <tr><td style="color:var(--dim);padding:3px 0">Amenity Fees</td><td style="text-align:right">${fmtK(rows.slice(0,sellYear).reduce((a,_,i)=>a+(amenityFee*Math.pow(1+addonIncr,i)*12),0))}</td></tr>
+        <tr><td style="color:var(--dim);padding:3px 0">Pet Fees</td><td style="text-align:right">${fmtK(rows.slice(0,sellYear).reduce((a,_,i)=>a+(petFee*Math.pow(1+addonIncr,i)*12),0))}</td></tr>
+        <tr><td style="color:var(--dim);padding:3px 0">Parking Fees</td><td style="text-align:right">${fmtK(rows.slice(0,sellYear).reduce((a,_,i)=>a+(parkingFee*Math.pow(1+addonIncr,i)*12),0))}</td></tr>
+        <tr><td style="color:var(--dim);padding:3px 0">Renter's Insurance</td><td style="text-align:right">${fmtK(rentInsTotal)}</td></tr>
+        <tr><td style="color:var(--buy);padding:3px 0">Security Deposit Returned at end</td><td style="text-align:right;color:var(--buy)">+${fmtK(secDepCash)}</td></tr>
+        <tr style="border-top:1px solid var(--border)"><td style="padding:4px 0"><strong>Net Rent Cash Out (ex. sec dep)</strong></td><td style="text-align:right;color:var(--accent)">${fmtK(sd.cumulRentOut - secDepCash)}</td></tr>
+        <tr style="border-bottom:1px solid var(--b2)"><td colspan="2" style="padding:8px 0 4px;color:var(--accent);font-family:'Syne',sans-serif;font-size:9px;letter-spacing:.08em;text-transform:uppercase">INVESTMENT PORTFOLIO</td></tr>
+        <tr><td style="color:var(--dim);padding:3px 0">Initial capital (buy upfront − rent upfront)</td><td style="text-align:right">${fmtK(initRentInvest)}</td></tr>
+        <tr><td style="color:var(--dim);padding:3px 0">Avg. monthly contribution</td><td style="text-align:right">${fmt(avgMoContrib)}/mo avg</td></tr>
+        <tr><td style="color:var(--dim);padding:3px 0">Net annual return (${(grossReturn*100).toFixed(1)}% − ${(drag*100).toFixed(1)}% drag)</td><td style="text-align:right">${(netAnnReturn*100).toFixed(2)}%/yr</td></tr>
+        <tr><td style="color:var(--dim);padding:3px 0">Portfolio Value</td><td style="text-align:right;color:var(--rent)">${fmtK(sd.rentPortfolio)}</td></tr>
+        <tr><td style="color:var(--buy);padding:3px 0">+ Security Deposit Returned</td><td style="text-align:right;color:var(--buy)">+${fmtK(secDepCash)}</td></tr>
+        <tr style="border-top:1px solid var(--border)"><td style="padding:6px 0"><strong>RENT NET WEALTH</strong></td><td style="text-align:right;color:var(--rent);font-family:'DM Serif Display',serif;font-size:1.2rem">${fmtK(sd.rentNetWealth)}</td></tr>
+      </table>
+      <div style="margin-top:20px;padding:14px;background:var(--s2);border-left:3px solid ${isWin?'var(--buy)':'var(--rent)'}">
+        <div style="font-family:'Syne',sans-serif;font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:${isWin?'var(--buy)':'var(--rent)'};margin-bottom:8px">${isWin?'✓ BUYING WINS':'✓ RENTING WINS'} — ${fmtK(Math.abs(sd.delta))} advantage at Year ${sellYear}</div>
+        <div style="font-size:10px;color:var(--dim);line-height:1.8">
+          <strong style="color:var(--text)">Selling cost breakdown at Year ${sellYear}:</strong><br>
+          Seller agent ${fmtK(sd.sellAgentAmt)} + Buyer concession ${fmtK(sd.sellBAamt)} + RTF ${fmtK(sd.rtfAmt)} + NJ Grad.% Fee ${fmtK(sd.gradFeeY)} + Misc ${fmtK(sd.sellMiscAmt)} = <strong style="color:var(--danger)">${fmtK(sd.totalSellCosts)}</strong><br>
+          <strong style="color:var(--text)">Buyer mansion tax: $0</strong> (shifted to seller as of July 10, 2025)<br>
+          <strong style="color:var(--text)">WNY effective property tax rate: ${(genTaxRate*assessRatio*100).toFixed(2)}%</strong> of market value (${fmtK(r1.propTaxAnn)}/yr on a $${purchasePrice.toLocaleString()} condo in Yr 1)
+        </div>
+      </div>
+    </div>
+  </div>`;
+
+  // ── INSIGHTS ──
+  el('ibox').style.display='block';
+  const ins=[];
+  if(prr>25) ins.push(`<strong>Price-to-Rent Ratio: ${prr.toFixed(1)}x</strong> — significantly above the 20x threshold. WNY condo prices are expensive relative to rents; pure financials favor renters especially in short horizons.`);
+  if(prr<15) ins.push(`<strong>Price-to-Rent Ratio: ${prr.toFixed(1)}x</strong> — below 15x; buying may be economically favorable. This is unusually low for the WNY/Hudson County market.`);
+  if(sellYear<=3) ins.push(`<strong>Selling at Year ${sellYear} is very high-risk.</strong> Total transaction costs (buy-in + projected sell-out) ≈ ${fmtK(totalBuyUp + sd.totalSellCosts)}. Appreciation must cover ALL of this to break even.`);
+  if((buyerAgentPct+closingPct)*purchasePrice>20000) ins.push(`<strong>Buyer acquisition costs: ${fmtK((buyerAgentPct+closingPct)*purchasePrice)}</strong> (${((buyerAgentPct+closingPct)*100).toFixed(1)}%). The buyer agent fee is now a direct out-of-pocket cost under post-2024 NAR settlement rules.`);
+  if(!doItemize) ins.push(`<strong>Standard deduction chosen — no mortgage interest tax benefit.</strong> With NJ's $10K SALT cap, WNY buyers often can't benefit from itemizing. This model correctly applies zero deduction benefit.`);
+  if(r1.pmiAnn>0) ins.push(`<strong>PMI is active:</strong> ${fmtK(r1.pmiAnn)}/yr initially. PMI cancels when original LTV drops to 80% (based on ${fmtK(purchasePrice)} original purchase price, not current value).`);
+  if(moDiff1>500) ins.push(`<strong>Year 1 monthly gap: ${fmt(moDiff1)}/mo more to own than rent.</strong> This is invested by the renter each month and compounds at ${(netAnnReturn*100).toFixed(1)}%/yr net. Over time this is a significant advantage for the renter.`);
+  if(amenityFee+petFee+parkingFee>0) ins.push(`<strong>Rent add-on fees: ${fmt(amenityFee+petFee+parkingFee)}/mo</strong> (amenity: ${fmt(amenityFee)}, pet: ${fmt(petFee)}, parking: ${fmt(parkingFee)}). At ${addonIncr*100}%/yr growth, these total ~${fmtK(rentAddonTotal)} over ${sellYear} years.`);
+  if(appr<0) ins.push(`<strong>Warning: negative appreciation (${(appr*100).toFixed(2)}%/yr).</strong> Condo loses value each year. With ${(sd.totalSellCosts/sd.homeVal*100).toFixed(1)}% selling costs, a forced sale could result in significant out-of-pocket losses.`);
+
+  // Abatement-specific insights
+  if(abateOn && totalAbateSaving>0){
+    ins.push(`<strong>🏷 Abatement saves ${fmtK(totalAbateSaving)} in property taxes</strong> over your ${sellYear}-year horizon (${abateYrsInPeriod} abated year${abateYrsInPeriod!==1?'s':''}). Your abatement started in ${abateStartYear}, runs ${abateTotalYrs} years total, and expires in <strong>${abateExpiryYear}</strong>. You are buying with ${abateYrsRemaining} year${abateYrsRemaining!==1?'s':''} remaining.`);
+    if(abateYrsRemaining > 0 && abateYrsRemaining <= sellYear){
+      const cliffY   = abateYrsRemaining + 1;
+      const preRow   = rows[abateYrsRemaining - 1];
+      const postRow  = rows[Math.min(abateYrsRemaining, sellYear - 1)];
+      const jump     = postRow ? postRow.propTaxAnn - preRow.propTaxAnn : 0;
+      if(jump > 500) ins.push(`<strong>⚠ Tax cliff in Year ${cliffY} (calendar year ${abatePurchaseYear + cliffY - 1}):</strong> Abatement expires and taxes jump by ~${fmtK(jump)}/yr — from ${fmtK(preRow.propTaxAnn)} to ${fmtK(postRow?postRow.propTaxAnn:0)}. Budget for this increase before you buy.`);
+    }
+    if(abateYrsRemaining > sellYear) ins.push(`<strong>You plan to sell before the abatement expires in ${abateExpiryYear}.</strong> The next buyer inherits ${abateYrsRemaining - sellYear} remaining abated years — this is a meaningful selling point that can command a price premium.`);
+  }
+  if(abateOn && abateYrsRemaining === 0) ins.push(`<strong>⚠ Abatement has already expired.</strong> The abatement started in ${abateStartYear} and expired in ${abateExpiryYear} — before your purchase year of ${abatePurchaseYear}. Full market taxes apply from day one. Verify this with the building.`);
+
+  // ANCHOR + NJ deduction insights
+  const totalAnchor   = rows.slice(0,sellYear).reduce((a,r)=>a+r.anchorYr,0);
+  const totalNjDed    = rows.slice(0,sellYear).reduce((a,r)=>a+r.njPropTaxSavYr,0);
+  const totalMortgDed = rows.slice(0,sellYear).reduce((a,r)=>a+r.taxSavYr,0);
+  if(totalAnchor>0) ins.push(`<strong>🏠 NJ ANCHOR Rebate: ${fmtK(totalAnchor)} over ${sellYear} years</strong> (${fmtK(anchorBase)}/yr at your income level). Direct annual cash from NJ. ${abateOn?'<strong style="color:var(--danger)">⚠ PILOT/abatement buildings are ineligible — toggle ANCHOR off if this applies.</strong>':''}`);
+  if(anchorEligible && anchorBase===0) ins.push(`<strong>⚠ ANCHOR not available:</strong> Household income over $250K disqualifies you.`);
+  if(totalNjDed>0) ins.push(`<strong>NJ Property Tax Deduction saves ${fmtK(totalNjDed)}</strong> over ${sellYear} years on your NJ-1040 — separate from the federal $10K SALT cap, at your ${(njRate*100).toFixed(2)}% NJ rate.`);
+
+  ins.push(`<strong>WNY Property Tax:</strong> Full effective rate ~${(fullEffectiveRate*100).toFixed(2)}% of market value. ${abateOn&&abateYrsRemaining>0?'With abatement, Yr 1 tax = '+fmtK(r1.propTaxAnn)+' (full rate would be '+fmtK(r1.fullTaxAnn)+').':'Yr 1 tax = '+fmtK(r1.propTaxAnn)+'.'} Grows with home value annually.`);
+  el('itext').innerHTML=ins.map(i=>`<div style="margin-bottom:8px;padding-bottom:8px;border-bottom:1px solid var(--border)">${i}</div>`).join('')||'<div>Run analysis to see insights.</div>';
+}
+
+// Initialize on load
+document.querySelectorAll('input[type="checkbox"][id^="t-"]').forEach(cb=>{
+  const id = cb.id.replace('t-','');
+  const inp = el(id);
+  if(inp){
+    const fieldEl = inp.closest('.field');
+    if(fieldEl && !cb.checked) fieldEl.classList.add('off');
+  }
+});
+updateAbatePreview();
+autoFillTax();
+calculate();
+</script>
+</body>
+</html>
